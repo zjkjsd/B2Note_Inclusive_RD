@@ -48,7 +48,7 @@ We also select well-identified electrons and muons with the NN-based lepton iden
 
 
 \paragraph{Lepton identification.}
-Electrons and muons are both required to have a neural-network identifier
+Electrons and muons are both required to have a {\it neural-network identifier}
 above $0.9$, and have different laboratory momentum and acceptance
 requirements: electrons $p > 0.3$~GeV$/c$, muons $p > 0.6$~GeV$/c$ together
 with \texttt{inKLMAcceptance}.
@@ -70,7 +70,7 @@ corrected list from the surviving candidates.
 The reason is PID-table coverage.
 The \texttt{electronIDNN} efficiency and fake-rate tables are
 produced \emph{without} bremsstrahlung correction, so they must be evaluated
-at the uncorrected momentum, which is why the analysis stores and uses the
+at the uncorrected momentum, which is why we store and use the
 \texttt{BFbrems\_} quantities for the PID weights.
 
 
@@ -111,7 +111,7 @@ Exactly one lepton is required per event,
 \texttt{nParticlesInList(e-:goode) + nParticlesInList(mu-:goodmu) == 1}.
 This is a requirement on the whole event.
 The \texttt{goode}
-and \texttt{goodmu} selections on the ROE have the usual tight NN lepton-ID requirements.
+and \texttt{goodmu} selections on the ROE have the usual tight ${\rm LIDNN} >0.90$ lepton-ID requirements.
 
 \subsection{$D^{-}$ candidate reconstruction}
 \label{sec:recon:d}
@@ -122,7 +122,7 @@ A tree fit is then performed with \texttt{updateAllDaughters} enabled and
 without an IP constraint. Note that $D^{\pm}$ has a long lifetime and measurable flight distance,
 and should not be constrained to the interaction point.
 $D^+\to K^-\pi^+\pi^+$ candidates are required to have a reduced vertex $\chi^{2}$ below 13, which is a loose requirement and is fully efficient for signal.
-The fit also supplies \texttt{D\_A1FflightDistanceSig\_IP}, the flight-distance
+The fit also provides \texttt{D\_A1FflightDistanceSig\_IP}, the flight-distance
 significance with respect to the IP, which is one of the classifier inputs of
 Sec.~\ref{sec:mva}.
  
@@ -153,7 +153,7 @@ a slow $\pi^{0}$ from the \texttt{eff50\_May2020Fit} list
 Both photon daughters are additionally required to satisfy
 $\texttt{beamBackgroundSuppression} > 0.5$ and
 $\texttt{fakePhotonSuppression} > 0.1$, using the MC16rd weight files.
-The $\pi^{0}$ from $D^{*} \to D \pi^{0}$ is soft, so its photons are in the
+The $\pi^{0}$ from $D^{*} \to D \pi^{0}$ has $p < 0.3$ GeV, so its photons are in the
 energy range where beam background and misreconstructed clusters are 
 abundant; without these requirements the veto would remove signal.
 
@@ -347,31 +347,8 @@ selections.
 The correct choice is determined from the fraction of events containing at least one
 truth-matched $B \to D\tau\nu$ candidate in which the selected candidate is
 the truth-matched one.
-The correct choice is found in XX percent of the events
+The correct choice is found in 80\% percent of the events
 with multiple candidates. 
-
-
-\begin{table}[htbp]
-  \centering
-  \caption{Candidate multiplicity before the best-candidate selection and
-  correct-pick rate of the \texttt{vtx} best-candidate selection in signal
-  MC. $\langle N\rangle$ is the average number of candidates per event and
-  $f(N>1)$ the fraction of events with more than one candidate.
-  \texttt{lgb\_tight} is the nominal BDT selection
-  (Eq.~\eqref{eq:lgb-tight}).}
-  \label{tab:bcs-performance}
-  \small
-  \begin{tabular}{l l c c c}
-    \hline
-    Channel & BDT selection & $\langle N\rangle$ & $f(N>1)$ & Correct-pick rate \\
-    \hline
-    $e$   & \texttt{lgb\_loose} & $1.057$ & $5.31\%$ & $0.9881$ \\
-    $\mu$ & \texttt{lgb\_loose} & $1.056$ & $5.22\%$ & $0.9887$ \\
-    $e$   & \texttt{lgb\_tight} & $1.028$ & $2.70\%$ & $0.9950$ \\
-    $\mu$ & \texttt{lgb\_tight} & $1.028$ & $2.69\%$ & $0.9951$ \\
-    \hline
-  \end{tabular}
-\end{table}
 
 
 

@@ -51,7 +51,7 @@ $B^{0}\bar{B}^{0}$ and $B^{+}B^{-}$.  To summarize the signal MC samples:
         $D^{**}$, since both charge combinations of $D^{**}$ decay to a
         charged $D$.
 
-        \item \AnalysisTBD{$B\to D^{**}\ell\nu$ and semileptonic gap modes will be described.}
+        \item $B\to D^{**}\ell\nu$ and semileptonic gap modes are taken from a special production by the semileptonic WG. This will be described in detail version of the B2Note.
 \end{itemize}
 These three signal MC samples are used to obtain the PYHF fit templates of
 Sec.~\ref{sec:fit:templates}. In addition, the $B\to D\tau\nu$ MC sample is used 
@@ -72,25 +72,12 @@ roles, so they are distinguished here explicitly.
 
 Data and simulation are produced and processed with the basf2 \emph{main}
 release \texttt{release-08-00-08}.
-The main release contains all basf2 packages and is used for data
-taking, MC production and data processing.
-
 The analysis-level reconstruction of Sec.~\ref{sec:reconstruction} is run with
-the basf2 \emph{light} release \texttt{light-2505-deimos}, a subset of the main
-release containing the packages needed for physics analysis.
+the basf2 \emph{light} release \texttt{light-2505-deimos}.
 
 
-Release names appearing inside global-tag names --- for example
-\texttt{pid\_nn\_release08\_v1} and
-\texttt{tracking\_release08\_20260119\_EnergyMomentumScale} --- refer to the
-release used when those payloads were prepared.
 
 
-Global tags used are the analysis global tag returned by
-\texttt{getAnalysisGlobaltag()}, \texttt{pid\_nn\_release08\_v1} for the
-neural-network identifiers, and
-\texttt{tracking\_release08\_20260119\_EnergyMomentumScale} for the track
-momentum-scale and energy-loss payloads.
 
 
 We use the following versions of the offline Python stack --- \texttt{pyhf}: 0.7.6,

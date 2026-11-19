@@ -1,10 +1,9 @@
-\section{Control Regions and Validations}
+\section{Control Regions and Data/MC comparisons}
 \label{sec:validation}
 
-The $B\to D\tau\nu$ signal region is blinded.
-Every region in this section is a cross-check: none of them enters the
-likelihood of Sec.~\ref{sec:fit}, which uses only the $D$-mass signal region
-and the $D$-mass sideband.
+The $B\to D\tau\nu$ signal region is blinded. Here we examine control regions and make
+data/MC comparisons.
+
 
 
 % PROVENANCE
@@ -53,7 +52,7 @@ $D$-mass sidebands &
 
 
 
-\subsection{Preliminary data/MC control-region comparisons}
+\subsection{Data/MC control-region comparisons}
 \label{sec:validation:prelim}
 
 % PROVENANCE
@@ -65,15 +64,25 @@ $D$-mass sidebands &
 %   selection   : region as captioned; ``tight BDT'' is lgb_tight
 %                 (Eq. lgb-tight), ``no BDT'' omits the classifier selection
 %   corrections : PID; generic-MC luminosity 0.25
-Figures~\ref{fig:prefit-mD-q2sb}--\ref{fig:prefit-mm2-mDsb-tight} show
-data/MC comparisons, before the yield extraction fit, in the $q^{2}$ and
-$D$-mass sideband regions of Table~\ref{tab:control-regions}.
-These are prefit, not postfit, comparisons: no normalization has yet been
+Figures~\ref{fig:prefit-mD-q2sb}--\ref{fig:prefit-pl-q2sb-dsig} show
+data/MC comparisons, before the yield extraction fit, in the $q^{2}<3 {\rm ~GeV^2}$ 
+sideband region of Table~\ref{tab:control-regions}.
+These are {\it prefit, not postfit}, comparisons: no normalization has yet been
 fitted to data.
+
+Figures~\ref{fig:CR-DMsb-mm2}, ~\ref{fig:CR-DMsb-pDl}
+show the fitting variables for the $D$ mass sideband in data and MC. We use Run-1 data and MC.
+Discrepancies may be due to the contribution of $B\bar{B}$ background.
+
+Figures~\ref{fig:CR-offres-DMsr-mm2},~\ref{fig:CR-offres-DMsb-pDl}, ~\ref{fig:CR-offres-DMsr-mm2},
+\ref{fig:CR-offres-DMsb-pDl} show comparisons between MC simulation and data for the Run-1 off-resonance samples.
+These plots show some differences, which will be corrected for by reweighting. We assign a systematic uncertainty
+due to continuum modeling.
+
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{prefit_mD_q2Sideband_tightBDT_run1e.png}
+  \includegraphics[width=0.8\textwidth]{figures/CR_mD_q2SB_tightBDT_run1e.png}
   \caption{$D$ candidate mass in the $q^{2} < 3~\mathrm{GeV}^{2}/c^{4}$ sideband, after the nominal
   \texttt{lgb\_tight} selection.
   Good prefit agreement (reduced $\chi^{2} = 1.07$) in a region where the
@@ -83,72 +92,98 @@ fitted to data.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{prefit_mm2_q2Sideband_mDsignal_tightBDT_run1e.png}
-  \caption{$\mmiss$ in the $q^{2} < 3~\mathrm{GeV}^{2}/c^{4}$ sideband, $D$-mass \emph{signal} region,
+  \includegraphics[width=0.8\textwidth]{figures/prefit_mm2_q2Sideband_mDsignal_tightBDT_run1e.png}
+  \caption{$\mmiss$ in the $q^{2} < 3~\mathrm{GeV}^{2}$ sideband, $D$-mass \emph{signal} region,
   after \texttt{lgb\_tight}.
-  Reduced $\chi^{2} = 6.5$; data sit below the prediction in the tail,
+  Reduced $\chi^{2} = 6.5$; data are below the prediction in the tail,
   unlike the good agreement of Fig.~\ref{fig:prefit-mD-q2sb} in the same
-  $q^{2}$ sideband for the $D$-mass variable.}
+  $q^{2}$ sideband for the $D$-mass variable. No reweighting of the $D^{**}$ component has been included, which may explain the discrepancy for high $MM^2$.}
   \label{fig:prefit-mm2-q2sb-dsig}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{prefit_pDL_q2Sideband_mDsignal_tightBDT_run1e.png}
-  \caption{$\pdl$ in the same region as Fig.~\ref{fig:prefit-mm2-q2sb-dsig}.
-  Good prefit agreement (reduced $\chi^{2} = 0.56$).}
+  \includegraphics[width=0.8\textwidth]{figures/prefit_pDL_q2Sideband_mDsignal_tightBDT_run1e.png}
+  \caption{$\pdl$ in the same $q^2$ sideband as Fig.~\ref{fig:prefit-mm2-q2sb-dsig}.
+  Good prefit agreement is found (reduced $\chi^{2} = 0.56$).}
   \label{fig:prefit-pdl-q2sb-dsig}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{prefit_pL_q2Sideband_mDsignal_tightBDT_run1e.png}
-  \caption{Lepton momentum for the electron channel in the same region as
+  \includegraphics[width=0.8\textwidth]{figures/prefit_pL_q2Sideband_mDsignal_tightBDT_run1e.png}
+  \caption{Lepton momentum for the electron channel in the same $q^2$ sideband region of 
   Fig.~\ref{fig:prefit-mm2-q2sb-dsig}.
-  Good prefit agreement (reduced $\chi^{2} = 0.80$) is found.}
+  Good prefit data/MC agreement (reduced $\chi^{2} = 0.80$) is found.}
   \label{fig:prefit-pl-q2sb-dsig}
 \end{figure}
 
 \begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.8\textwidth]{prefit_mm2_mDsideband_noBDT_run1e.png}
-  \caption{$\mmiss$ in the $D$-mass sideband, \emph{without} the BDT
-  selection (only \texttt{offline\_cut}).
-  Reduced $\chi^{2} = 837$: generic MC alone does not describe this region
-  before background suppression, consistent with the motivation for the
-  classifier of Sec.~\ref{sec:mva}.}
-  \label{fig:prefit-mm2-mDsb-noBDT}
+  \centering  
+\includegraphics[width=1.0\textwidth]{figures/CR_DMsb_mm2.png}
+  \caption{$\mmiss$ in the $D$-mass sideband, \emph{with} the final multi-class BDT selection.} 
+  \label{fig:CR-DMsb-mm2}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{prefit_mm2_mDsideband_tightBDT_run1e.png}
-  \caption{$\mmiss$ in the same $D$-mass sideband as in
-  Fig.~\ref{fig:prefit-mm2-mDsb-noBDT}, after \texttt{lgb\_tight}.
-  The classifier substantially improves the agreement (reduced $\chi^{2}$
-  falls from $837$ to $6.3$) but does not eliminate it.}
-  
-  \label{fig:prefit-mm2-mDsb-tight}
+  \includegraphics[width=1.0\textwidth]{figures/CR_DMsb_PDL.png}
+  \caption{ $|p_D|+|p_\ell|$ in the $D$-mass sideband \emph{with} the final multi-class BDT selection}  
+  \label{fig:CR-DMsb-pDl}
 \end{figure}
 
 
-\subsection{Box-opening strategy}
-\label{sec:validation:unblinding}
 
-{The unblinding plan will be determined by the referees once a paper draft is available.  A staged (10\%)
-unblinding could be a discussion item.}
+\begin{figure}[htbp]
+  \centering
+\includegraphics[width=1.0\textwidth]{figures/CR_offres_DM.png}
+  \caption{$D$ candidate mass distribution for off-resonance data \emph{with} the final multi-class BDT selection.} 
+  \label{fig:CR-offres-DM}
+\end{figure}
 
-\subsection{Known open issues}
-\label{sec:validation:issues}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/CR_offres_DMsr_mm2.png}
+  \caption{ $MM^2$ distribution in the D mass signal region for off-resonance data \emph{with} the final
+  multi-class BDT selection. We identify a discrepancy with MC continuum modeling.}  
+  \label{fig:CR-offres-DMsr-mm2}
+\end{figure}
 
-The following technical points still need to be resolved:
-\begin{itemize}
-  \item $E_{\mathrm{cms}}$ and experiment-level data/MC discrepancies in
-        several Run~1 and Run~2 experiments, hypothesized to originate from
-        background-overlay run mismatches.
-  \item A fixed, non-run-dependent $B\bar{B}$ cross section in MC16rd despite
-        the $E_{\mathrm{cms}}$ drift across the data-taking period.
-  \item Slow-$\pi^{0}$ efficiency corrections for the $D^{*}$ veto region,
-        pending an updated MC16rd table.
-\end{itemize}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/CR_offres_DMsr_PDL.png}
+  \caption{ $|p_D|+|p_\ell|$ in the D mass signal region for off-resonance data \emph{with} the final 
+  multi-class BDT selection.}  
+  \label{fig:CR-offres-DMsb-pDl}
+\end{figure}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/CR_offres_DMsb_mm2.png}
+  \caption{ $MM^2$ distribution in the $D$ mass sideband for off-resonance data \emph{with} the final 
+  multi-class BDT selection. We identify a discrepancy with MC continuum modeling.}  
+  \label{fig:CR-offres-DMsr-mm2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/CR_offres_DMsb_PDL.png}
+  \caption{ $|p_D|+|p_\ell|$ in the $D$ mass sideband for off-resonance data \emph{with} the final 
+  multi-class BDT selection.}  
+  \label{fig:CR-offres-DMsb-pDl}
+\end{figure}
+
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/CR_DMsb_PDL.png}
+  \caption{ $|p_D|+|p_\ell|$ in the $D$-mass sideband \emph{with} the final multi-class BDT selection}  
+  \label{fig:CR-DMsb-pDl}
+\end{figure}
+
+
+
+
 

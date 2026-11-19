@@ -87,7 +87,8 @@ in Sec.~\ref{sec:mva:inputs}.
   \caption{LightGBM feature importance (total split gain) for the 17 training
   variables of Appendix~\ref{app:selections:mva}.
   The two ROE kinematic variables ($M_{\mathrm{bc}}^{\mathrm{ROE}}$,
-  $\Delta E^{\mathrm{ROE}}$) and $B_0\_CMS\_cos\_angle\_0\_1$ dominate;
+  $\Delta E^{\mathrm{ROE}}$) and
+ the cosine of the angle between the $D$ and $\ell$ dominate;
   \texttt{D\_A1FflightDistanceSig\_IP}, the $D$ flight-distance significance
   of Sec.~\ref{sec:recon:d}, is the next most important, ahead of any single
   continuum-suppression variable.}
@@ -98,7 +99,7 @@ in Sec.~\ref{sec:mva:inputs}.
 \subsection{Data/MC comparison of the BDT inputs and output}
 \label{app:mva:datamc}
 
-This subsection collects the data/MC comparisons of the BDT input variables
+This subsection collects data/MC comparisons of the BDT input variables
 not shown in Fig.~\ref{fig:mva-datamc-main}. The sample, selection and
 plotting conventions are the same (Sec.~\ref{sec:mva:validation}).
 Figures~\ref{fig:mva-datamc-used-cs} and~\ref{fig:mva-datamc-used-db} show
@@ -141,7 +142,7 @@ $0.8 \lesssim \texttt{sig\_prob} \lesssim 0.93$ and an excess in the last bin.
   \includegraphics[width=0.32\textwidth,height=0.22\textheight,keepaspectratio]{BDT_input_vars/B0_KSFWV13.png}\hfill
   \includegraphics[width=0.32\textwidth,height=0.22\textheight,keepaspectratio]{BDT_input_vars/B0_KSFWV17.png}
   \caption{Data/MC comparison of the continuum-suppression variables used in
-  training that are not shown in Fig.~\ref{fig:mva-datamc-main}.
+  training and in the final BDT, which are not shown in Fig.~\ref{fig:mva-datamc-main}.
   Sample and selection are as in Fig.~\ref{fig:mva-datamc-main}, with no BDT
   requirement.}
   \label{fig:mva-datamc-used-cs}
@@ -164,7 +165,7 @@ $0.8 \lesssim \texttt{sig\_prob} \lesssim 0.93$ and an excess in the last bin.
   \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/B0_D_l_DisSig.png}
   \caption{Data/MC comparison of the $D$-level variables
   (\texttt{D\_A1FflightDistanceSig\_IP} and the two Dalitz invariant masses)
-  and of \texttt{B0\_D\_l\_DisSig}, all used in training.
+  and of \texttt{B0\_D\_l\_DisSig}, that are used in training and in the final BDT.
   Sample and selection are as in Fig.~\ref{fig:mva-datamc-main}.}
   \label{fig:mva-datamc-used-db}
 \end{figure}
@@ -189,8 +190,8 @@ $0.8 \lesssim \texttt{sig\_prob} \lesssim 0.93$ and an excess in the last bin.
   \includegraphics[width=0.32\textwidth,height=0.22\textheight,keepaspectratio]{BDT_input_vars/B0_KSFWV18.png}\hfill
   \includegraphics[width=0.32\textwidth,height=0.22\textheight,keepaspectratio]{BDT_input_vars/D_vtxReChi2.png}\hfill
   \includegraphics[width=0.32\textwidth,height=0.22\textheight,keepaspectratio]{BDT_input_vars/B0_TagVReChi2IP.png}
-  \caption{Data/MC comparison of the variables dropped from training because
-  of mismodeling that are not shown in Fig.~\ref{fig:mva-datamc-main}.
+  \caption{Data/MC comparison of the variables {\bf not included} in the BDT because
+  of mismodeling. These are  variables that are not shown in Fig.~\ref{fig:mva-datamc-main}.
   Sample and selection are as in Fig.~\ref{fig:mva-datamc-main}.}
   \label{fig:mva-datamc-dropped}
 \end{figure}
@@ -207,7 +208,7 @@ $0.8 \lesssim \texttt{sig\_prob} \lesssim 0.93$ and an excess in the last bin.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{BDT_input_vars/BDToutput_sig_prob.png}
-  \caption{Data/MC comparison of the BDT output \texttt{sig\_prob} with
+  \caption{Data/MC comparison of the BDT output in Run 1 for the electron sample in the $q^2<3$ sideband region, \texttt{sig\_prob} with
   $\texttt{sig\_prob} > 0.5$. The remaining selection is as in
   Fig.~\ref{fig:mva-datamc-main}.}
   \label{fig:mva-datamc-sigprob}

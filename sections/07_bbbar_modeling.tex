@@ -6,16 +6,16 @@
 %   selection   : tuning region of Eq. (bbbar-region)
 %   corrections : PID, generic-MC luminosity 0.25, fixed fake-D and
 %                 semileptonic weights
-\section{Generic-$B\bar{B}$ Background Modeling and Validation}
+\section{Generic-$B\bar{B}$ Background Modeling and Data/MC comparisons}
 \label{sec:bbbar}
 
 Generic $B\bar{B}$ events in which a true $D$ and a true lepton are
 reconstructed --- either from different $B$ mesons
-(\texttt{bkg\_combinatorial}) or from a single hadronic $B$ decay supplying a
+(\texttt{bkg\_combinatorial}) or from a single hadronic $B$ decay providing a
 secondary lepton (\texttt{bkg\_hadronicB\_secondaryL}) --- are the dominant
-background and are mismodeled in MC16rd.
-They are corrected by a data-driven reweighting of the underlying $B$-decay
-composition.
+backgrounds and are mismodelled in MC16rd.
+They are corrected by a data-driven reweighting of the $B \bar{B}$ background template, which
+is described below.
 
 \subsection{Hierarchical MC decay classification}
 \label{sec:bbbar:hierarchy}
@@ -101,7 +101,28 @@ Unmeasured 5$+$-body     & $0.027^{+0.046}_{-0.026}$ & $0.046^{+0.065}_{-0.045}$
 \end{tabular}
 \end{table}
 
-{\bf Add plots for $B \bar{B}$ reweighting}
+
+Figs.~\ref{fig:CR-BDTsb-mm2-pretuned} and ~\ref{fig:CR-BDTsb-mm2-post-tuned}
+show the $MM^2$ distributions in the BDT sideband (defined by~\ref{eq:bbbar-region}) for $B\bar{B}$ background,
+before and after $B\bar{B}$ category reweighting (given in Table~\ref{tab:bg_weights} ).
+The large data/MC discrepancy in Fig.~\ref{fig:CR-BDTsb-mm2-pretuned} 
+is greatly reduced. However, there remain some discrepancies, which should be taken into
+account in the systematic uncertainty.
+
+\begin{figure}[htbp]
+  \centering
+\includegraphics[width=1.0\textwidth]{figures/CR_BDTsb_mm2_pre-tuned.png}
+  \caption{$MM^2$ in the BDT sideband for $B\bar{B}$ background before tuning. We identify a problem with $B\bar{B}$ background modeling in the MC simulation.}  
+  \label{fig:CR-BDTsb-mm2-pretuned}
+\end{figure}
+
+
+\begin{figure}[htbp]
+  \centering
+\includegraphics[width=1.0\textwidth]{figures/CR_BDTsb_mm2_post-tuned.png}
+  \caption{ $MM^2$ in the BDT sideband for $B\bar{B}$ background after tuning}  
+  \label{fig:CR-BDTsb-mm2-post-tuned}
+\end{figure}
 
 
 The fitted background weights for the $e$ and $\mu$ channels are summarized

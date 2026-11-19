@@ -1,14 +1,16 @@
 \section{Systematic Uncertainties}
 \label{sec:syst}
-\AnalysisTBD{complete the systematics table.} 
+ 
 The components identified so far
 are: MC statistics; generic-$B\bar{B}$ composition (Sec.~\ref{sec:syst:bbbar});
 continuum normalization; $D^{**}\ell\nu$ and gap-mode modeling
 (Sec.~\ref{sec:syst:gap}); $D^{*}\tau\nu$ and $D^{**}\tau\nu$ feed-down; form
-factors; tracking and PID efficiency; fit bias and MC statistics of templates.
+factors; tracking and PID efficiency; fit bias and MC statistics of templates. Additional details are given in the sensitivity section, see
+Table ~\ref{tab:sensitivity-breakdown}.
 
 
-\subsection{Generic-$B\bar{B}$ composition}
+\subsection{Generic 
+$B \bar{B}$ composition}
 \label{sec:syst:bbbar}
 The treatment is to propagate the covariance of the tuned family weights
 (Sec.~\ref{sec:bbbar}) into the fit as \texttt{normsys} constraints on the
@@ -24,18 +26,19 @@ $\sqrt{\lambda_{i}}\, \hat{v}_{i}$.
 
 \subsection{Continuum normalization}
 \label{sec:syst:continuum}
-\AnalysisTBD{the $15\%$ has not been re-derived with the current MC16rd and
-off-resonance data at the $\Upsilon(4S)$ energy point.}  Repeat the
-off-resonance data/MC comparison on the current samples.
+\AnalysisTBD{The $10\%$ has not been re-derived with the current MC16rd and
+off-resonance data at the $\Upsilon(4S)$ energy point.}  
 
 
 \subsection{$D^{**}\ell\nu$ and gap-mode modeling}
 \label{sec:syst:gap}
 This could be one of the large
-systematics in $R(D)$. The gap-mode template
+systematics in $R(D)$. Currently, the gap-mode template
 is built from the $D^{**}\ell\nu$ (broad) shape, with the two components'
 normalizations summed, rather than from the generic-MC gap-mode models
-themselves. There is some discrimination in $MM^2$ and $|p_D|+|p_\ell|$ (plots to be added in the next version of the B2NOTE).
+themselves. There is some discrimination between $B\to D^{**}\ell\nu$ and $B\to D\tau\nu$ in the
+$MM^2$ and $|p_D|+|p_\ell|$ distributions, see~Fig.\ref{fig:MC-ellmodes-mm2} and
+Fig.~\ref{fig:MC-ellmodes-pDL}.
 
 
 
@@ -62,27 +65,9 @@ themselves. There is some discrimination in $MM^2$ and $|p_D|+|p_\ell|$ (plots t
 %   sample      : n/a
 %   selection   : n/a
 %   corrections : n/a
-Four related Belle~II semileptonic-tag notes examined treat this
-differently enough that no single precedent is obviously the right one to
-follow here:
-\begin{itemize}
-  \item one uses dedicated gap-mode signal MC generated via an intermediate
-        broad $D^{**}$ resonance (the same substitution used here, but from
-        purpose-built MC rather than a post-hoc template swap), assigns a
-        $100\%$ uncertainty to the combined gap-mode branching fraction
-        (varying all of them together, ``since their true composition is
-        uncertain''), and separately varies the broad-$D^{**}$ form-factor
-        parameters for the gap-mode decays;
-  \item a second instead models the gap as dominated by
-        $B\to D^{(*)}\eta\ell\nu$ rather than $D^{(*)}\pi\pi\ell\nu$, and
-        assigns separate large uncertainties to the two hypotheses;
-  \item a third takes light-lepton gap-mode branching fractions from HFLAV
-        averages and derives semitauonic gap-mode branching fractions (not
-        available from HFLAV) from predicted $R(H_{c})$ ratios
-        \cite{Bernlochner:2023eqn};
-\end{itemize}
 
 The current generic Belle II MC uses $B\to D^{(*)}\eta\ell\nu$ rather than $D^{(*)}\pi\pi\ell\nu$ as the model
-for the gap modes. If possible, we would like to instead model the gap modes as a broad $D^{**}\ell \nu$ component with floating normalization
-and the narrow $D^{**}\ell\nu$ contribution should also have a floating normalization in the fit.
+for the gap modes. We will update our fit and follow the current semileptonic working group recommendations for
+modeling of the gap modes as broad $D^{**} \ell \nu$ components.
+
 

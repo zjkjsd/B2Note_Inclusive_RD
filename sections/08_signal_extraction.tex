@@ -78,17 +78,13 @@ one-dimensional (1D) histogram, which is used for the final PYHF fit.
 For data, we will use the same bins as in the MC templates.
 
 
-\subsection{Templates}
+\subsection{Templates and Parameter of Interest}
 \label{sec:fit:templates}
 
 Template histograms are filled for each truth category with per-bin statistical
 uncertainties from the sum of squared weights, then trimmed to bins whose
 summed content passes the population threshold and flattened.
-Three categories are excluded before filling
-\AnalysisTBD{the subsection this referred to, which named the three excluded
-categories, was removed; restore it or drop this clause, and reconcile with
-Table~\ref{tab:sensitivity-sample-sizes}, which lists \texttt{bkg\_fakeTracks}},
-and the narrow and broad $D^{**}\ell\nu$
+The narrow and broad $D^{**}\ell\nu$
 categories are merged (Sec.~\ref{sec:truth:merging}).
 
 % PROVENANCE
@@ -135,14 +131,66 @@ categories are merged (Sec.~\ref{sec:truth:merging}).
   \end{tabular}
 \end{table}
 
+Several of the physics signal templates have significant overlap in the fit. 
+Examples are shown in Figs.~\ref{fig:MC-ellmodes-mm2}, \ref{fig:MC-ellmodes-pDL} for
+$B\to D\tau \nu$ and $B\to D^{**}\ell \nu$ modes.
+Figs.~\ref{fig:MC-taumodes-mm2},~\ref{fig:MC-taumodes-pDl} compare the 
+$B\to D\tau \nu$, $D^{*}\tau \nu$ and $B\to D^{**}\tau \nu$ distributions.
+Note that the normalization of the $B\to D^{**}\tau \nu$ modes have been adjusted
+from the DECAY.DEC values and are reweighted to the LHCb $R(D^{**})$ measurement.
 
-\subsection{Parameter of interest}
-\label{sec:fit:poi}
+
 
 The parameter of interest is the normalization of
-the $B \to D \tau \nu$ template, \texttt{\$D$\backslash$tau$\backslash$nu\$\_norm}.
-At the moment, $R(D)$ is therefore not fitted directly; it is derived from the fitted
+the $B \to D \tau \nu$ template. At the moment, $R(D)$ is therefore not fitted directly; it is derived from the fitted
 signal and normalization yields.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/MC_ellModes_mm2.png}
+  \caption{Comparison of $MM^2$ distributions for $B\to D^{**} \ell \nu$, gap modes, and $B\to D\tau \nu$. The gap modes
+  are taken from DECAY.DEC and hence are $B\to D^{(*)}\eta\ell \nu$. The current version of
+  the fit {\it does not} use the DECAY.DEC gap modes. 
+  The distributions are shown in the signal enhanced region, 
+  $|p_D| +|p_l| < 2.7 GeV$ }
+  \label{fig:MC-ellmodes-mm2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/MC_ellModes_pDL.png}
+  \caption{Comparison of $|p_D|+|p_l|$ distributions for $B\to D^{**} \ell \nu$, gap modes, and $B\to D\tau \nu$.
+  The gap modes are taken from DECAY.DEC and hence are $B\to D^{(*)}\eta\ell \nu$.
+  The current version of
+  the fit {\it does not} use the DECAY.DEC gap modes. 
+  The distributions are shown in the signal enhanced region, $MM^2>1.7~ GeV$}
+  \label{fig:MC-ellmodes-pDL}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/MC_tauModes_mm2.png}
+  \caption{Comparison of $MM^2$ distributions for $B\to D^{**} \tau \nu$, $B\to D^*\tau \nu$, and $B\to D\tau \nu$. The $D^{**}\tau \nu$ BFs are reweighted to correspond to the LHCb $R(D^{**})$ value.
+  The distributions are shown in the signal enhanced region, $|p_D| +|p_l| < 2.7 ~GeV$}
+  \label{fig:MC-taumodes-mm2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/MC_tauModes_pDL.png}
+  \caption{Comparison of $|p_D|+|p_l|$ distributions for $B\to D^{**} \tau \nu$, $B\to D^*\tau \nu$, and $B\to D\tau \nu$.
+  The $D^{**}\tau \nu$ BFs are reweighted to correspond to the LHCb $R(D^{**}\ell \nu$ value.
+  The distributions are shown in the signal enhanced region, $MM^2> 1.7~GeV$}
+  \label{fig:MC-taumodes-pDl}
+\end{figure}
+
+
+
+
+
+
+
+
 
 
 \subsection{Modifiers and constraints}
@@ -160,7 +208,7 @@ Table~\ref{tab:fit-parameters} lists the PYHF modifiers or ``fitting parameters'
 \begin{table}[htbp]
   \centering
   \caption{Fit parameters and the
-  intended configuration. ``free'' denotes an unconstrained
+  intended configuration. ``free'' denotes an unconstrained or floating
   \texttt{normfactor}.}
   \vspace{2mm}
   \label{tab:fit-parameters}
@@ -201,8 +249,7 @@ Table~\ref{tab:fit-parameters} lists the PYHF modifiers or ``fitting parameters'
   Sec.~\ref{sec:results} sensitivity result, one channel per row group:
   \texttt{channel\_0} is the $D$-mass signal region and \texttt{channel\_1}
   the sideband, matching Sec.~\ref{sec:fit:observables}.
-  Electron and muon modes are fit separately, each with its own such
-  workspace.  }
+  Electron and muon modes are fit separately.}
   \label{fig:pyhf-config}
 \end{figure}
 
@@ -223,10 +270,8 @@ fixed to \texttt{normsys} (above)}
 All samples in a channel share a single \texttt{staterror} modifier name,
 \texttt{mcStat\_ch$n$}, so the MC statistical uncertainty is treated as a
 constrained nuisance parameter per channel per bin rather than as an independent nuisance parameter per sample. 
-This is the ``lite'' Beeston--Barlow treatment (see Computer Physics Communications, volume 77, issue 2, pages 219–228).
-We note that the Belle II semileptonic $R(D^{(*)})$ paper used the same treatment.
-
-
+This is the ``lite'' Beeston--Barlow treatment \cite{Barlow:1993dm}.
+We note that the Belle II semileptonic-tagged $R(D^{(*)})$ paper used the same treatment \cite{Belle-II:2025yjp}.
 
 
 \subsection{Fit validation}

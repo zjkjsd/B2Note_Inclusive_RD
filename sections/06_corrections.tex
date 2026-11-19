@@ -11,8 +11,8 @@
 \section{Corrections and Calibrations}
 \label{sec:corrections}
 
-Corrections are applied in a fixed order: the collaboration's data performance group
-corrections first, then analysis-specific corrections where a
+Corrections are applied in a fixed order: the performance group's
+corrections are applied first, then analysis-specific corrections where a
 data/MC discrepancy exists.
 
 \subsection{Collaboration-recommended corrections}
@@ -43,7 +43,7 @@ same reason the electron momentum requirement is applied before the correction
 (Sec.~\ref{sec:recon:fsp}).
 
 
-\subsection{Analysis-specific corrections}
+\subsection{Data vs MC checks and Analysis-specific corrections}
 \label{sec:corrections:specific}
 
 The generic-$B\bar{B}$ reweighting of Sec.~\ref{sec:bbbar} is the only
@@ -51,7 +51,6 @@ analysis-specific correction currently derived.
 It is applied as a per-event weight multiplying the base weight, the PID
 weight and, for a combined-run fit, the run-dependent factor.
 
-\AnalysisTBD{Check whether fake-D sideband corrections are needed}
 
 \subsection{Corrections not implemented}
 \label{sec:corrections:notnominal}
@@ -77,7 +76,7 @@ another run through the full data.
 \vspace{2mm}
 
 \InProgress{form-factor reweighting is not yet implemented.} 
-The signal, normalization and $D^{**}$ templates therefore carry the generator
+The signal, normalization and $D^{**}$ templates use the generator
 form factors.  We plan to reweight to a current
 parameterization with HAMMER, as used in other Belle~II semileptonic
 analyses; this correction is expected to be small

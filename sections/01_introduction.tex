@@ -15,8 +15,9 @@
   \includegraphics[width=0.75\textwidth]{RD_RDst_ichep_2026_prelim.pdf}
   \caption{$R(D)$--$R(D^{*})$ measurements and their combination, ICHEP 2026
   preliminary. 
-  None of the $B$ factory results use inclusive ROE tagging. See
-  \url{https://hflav.web.cern.ch/historic/pre2026/semileptonic/}}
+  None of the $B$ factory results use inclusive ROE tagging. See 
+  \url{https://hflav-eos.web.cern.ch/hflav-eos/semi/ichep26/html/RDsDsstar/RDRDs.html}}
+  %\url{https://hflav.web.cern.ch/historic/pre2026/semileptonic/}}
   \label{fig:rd-rdst-prelim}
 \end{figure}
 
@@ -58,27 +59,30 @@ own rather than only in combination with $R(D^{*})$.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\textwidth]{RD_uncertainties_ichep26.pdf}
-  \caption{World-average experimental status of $R(D)$ and $R(D^{*})$
-  against the SM prediction, HFLAV compilation, ICHEP 2026 preliminary
-  \cite{HFLAV:2022pwe}. So far, there are no inclusively tagged ROE measurements from $B$-factories.}
+  \caption{World-average experimental status of $R(D)$
+  compared to SM predictions, HFLAV compilation, ICHEP 2026 preliminary
+  See 
+  \url{https://hflav-eos.web.cern.ch/hflav-eos/semi/ichep26/html/RDsDsstar/RDRDs.html}}
+   So far, there are no inclusively tagged ROE measurements from  $e^+e^-$ $B$-factories.}
   \label{fig:rd-uncertainties}
 \end{figure}
 
-Figures~\ref{fig:rd-uncertainties} and~\ref{fig:rd-rdst-prelim} summarize the
+Figures~\ref{fig:rd-rdst-prelim} and ~\ref{fig:rd-uncertainties} summarize the
 current experimental and theoretical status.
 The first round of $R(D)$ measurements at Belle and Belle~II used the Full
 Event Interpretation (FEI)~\cite{Keck:2018lcd} to reconstruct the companion
 $B$ meson exclusively, in either a hadronic or a semileptonic decay mode (for
 example Ref.~\cite{Belle:2019rba}).
+The procedure for reconstruction is shown in the right part of figure~\ref{fig:tagging-topology}.
 Reconstructing the rest of the event (ROE) inclusively instead of tagging it
 exclusively is expected to give roughly an order of magnitude more signal
 events, at the cost of a much larger generic-$B\bar{B}$ background
 (Sec.~\ref{sec:bbbar}) that the tag-side reconstruction would otherwise
-reject.
-The two samples are not statistically independent. However,
+reject. The two samples are not statistically independent. However,
 the FEI-tagged sample is a (small) subset of the
 inclusively-tagged one. 
-
+In FEI analyses, the residual energy in the electromagnetic calorimeter is a powerful discriminator against background. However, this is not the case for the inclusive tagging method, since there are missing tracks and photons in the ROE.
+FEI analyses have good resolution in $M_{miss}^2$ and $q^2$ distributions since the other B is fully reconstructed. In contrast, ROE analyses have poorer $M_{miss}^2$ resolution, but is still adequate to separate the signal and background distributions.
 
 
 For an inclusively-tagged analysis, the $B^{0} \to D^{-}\ell^{+}$ mode (as
@@ -132,16 +136,9 @@ the fit.
   companion $B$ ($B_{\mathrm{tag}}$), while the inclusive tag used in this
   B2Note uses only the rest of the event.
   The gain in efficiency going from exclusive FEI tagging to inclusive ROE tagging comes at
-  the cost of purity, since the other $B$ is no longer required to form
-  an exclusive fully-reconstructed decay chain.}
+  the cost of purity, since the other $B$ is no longer fully reconstructed as an exclusive decay chain.}
   \label{fig:tagging-topology}
 \end{figure}
-\AnalysisTBD{add a second, dedicated figure for the signal decay
-$B^{0} \to D^{-}(\to K^{+}\pi^{-}\pi^{-})\,\ell^{+}$ with the ROE at the
-level of detail of Table~\ref{tab:recon-cuts}, cross-referenced from
-Sec.~\ref{sec:reconstruction}; Fig.~\ref{fig:tagging-topology} above gives
-the schematic comparison between tagging strategies but not this analysis's
-own reconstruction chain in detail}
 
 \subsection{Analysis signature}
 \label{sec:intro:signature}
