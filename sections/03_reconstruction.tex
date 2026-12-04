@@ -48,7 +48,7 @@ We also select well-identified electrons and muons with the NN-based lepton iden
 
 
 \paragraph{Lepton identification.}
-Electrons and muons are both required to have a {\it neural-network identifier}
+Electrons and muons are both required to have a \emph{neural-network identifier}
 above $0.9$, and have different laboratory momentum and acceptance
 requirements: electrons $p > 0.3$~GeV$/c$, muons $p > 0.6$~GeV$/c$ together
 with \texttt{inKLMAcceptance}.
@@ -92,7 +92,7 @@ Sec.~\ref{sec:corrections}), because the correction alters the momentum at
 which the PID tables must be evaluated.
 
 \paragraph{Track momentum scale and energy loss.}
-There are small corrections for tracking momentum scale and energy loss, which shift the reconstructed $D^+\to K^-\pi^+\pi^+$ peak position. 
+There are small corrections for tracking momentum scale and energy loss, which shift the reconstructed $D^+\to K^-\pi^+\pi^+$ peak position.
 These corrections are applied online
  using the
 \texttt{tracking\_release08\_20260119\_EnergyMomentumScale} global tag, with
@@ -111,7 +111,7 @@ Exactly one lepton is required per event,
 \texttt{nParticlesInList(e-:goode) + nParticlesInList(mu-:goodmu) == 1}.
 This is a requirement on the whole event.
 The \texttt{goode}
-and \texttt{goodmu} selections on the ROE have the usual tight ${\rm LIDNN} >0.90$ lepton-ID requirements.
+and \texttt{goodmu} selections on the ROE have the usual tight $\mathrm{LIDNN} > 0.90$ lepton-ID requirements.
 
 \subsection{$D^{-}$ candidate reconstruction}
 \label{sec:recon:d}
@@ -125,9 +125,9 @@ $D^+\to K^-\pi^+\pi^+$ candidates are required to have a reduced vertex $\chi^{2
 The fit also provides \texttt{D\_A1FflightDistanceSig\_IP}, the flight-distance
 significance with respect to the IP, which is one of the classifier inputs of
 Sec.~\ref{sec:mva}.
- 
+
 Because the tree fit updates the daughter momenta, the mass window is applied
- after the fit. 
+ after the fit.
 We define the following sidebands and signal region:
 \begin{equation}
   m(K\pi\pi) \in
@@ -138,7 +138,7 @@ We define the following sidebands and signal region:
 \end{equation}
 The motivation is that signal tails and physics backgrounds populate the
 region immediately adjacent to the signal peak, whereas the more distant
-sidebands are completely dominated by fake-$D$ background. The sidebands are used in a simultaneous fit to constrain the fake-$D$ background. 
+sidebands are completely dominated by fake-$D$ background. The sidebands are used in a simultaneous fit to constrain the fake-$D$ background.
 
 
 
@@ -153,8 +153,8 @@ a slow $\pi^{0}$ from the \texttt{eff50\_May2020Fit} list
 Both photon daughters are additionally required to satisfy
 $\texttt{beamBackgroundSuppression} > 0.5$ and
 $\texttt{fakePhotonSuppression} > 0.1$, using the MC16rd weight files.
-The $\pi^{0}$ from $D^{*} \to D \pi^{0}$ has $p < 0.3$ GeV, so its photons are in the
-energy range where beam background and misreconstructed clusters are 
+The $\pi^{0}$ from $D^{*} \to D \pi^{0}$ has $p < 0.3$~GeV$/c$, so its photons are in the
+energy range where beam background and misreconstructed clusters are
 abundant; without these requirements the veto would remove signal.
 
 Because a $\pi^{0}$ can be reconstructed from more than one photon pair, at most one
@@ -216,7 +216,7 @@ $M_{\mathrm{bc}}^{\mathrm{ROE}}$, $\Delta E^{\mathrm{ROE}}$, the ROE charge,
 the ROE extra energy, the ROE track multiplicity. The missing-mass
 squared $\mmiss$ (\texttt{B0\_recMissM2}), which is one of the two fit
 observables, does not use ROE information.
- 
+
 
 \paragraph{ROE requirements.}
 Four loose requirements are applied to the ROE:
@@ -233,7 +233,7 @@ $M_{\mathrm{bc}}^{\mathrm{ROE}}$ to above 5~GeV$/c^{2}$ and
 $\Delta E^{\mathrm{ROE}}$ to $[-4, 1]$~GeV.
 These loose requirements preserve the sidebands in these variables, which
 are needed both as classifier inputs and to build the control regions of
-Sec.~\ref{sec:validation}. 
+Sec.~\ref{sec:validation}.
 
 We provide a table summarizing all the selections in the $R(D)$ analysis in Table~\ref{tab:recon-cuts}.
 
@@ -293,7 +293,7 @@ We provide a table summarizing all the selections in the $R(D)$ analysis in Tabl
 
 
 
- 
+
 
 \subsection{Candidate multiplicity and best-candidate selection}
 \label{sec:recon:bcs}
@@ -320,16 +320,17 @@ Sec.~\ref{sec:mva:wp}.
 %                 commit refactored the best-candidate selection code)
 %   sample      : MC16rd signal MC (Samples/MC16rd/signal*_deimos_1.root:
 %                 the D tau nu, D* tau nu and D** tau nu samples together);
-%                 e and mu channels; figure is e channel only
+%                 e and mu channels; figure is e channel only, Run 1 + Run 2
+%                 (confirmed by the analyst)
 %   selection   : offline_cut (Eq. offline-cut) plus lgb_loose (figure and
 %                 first two rows) or lgb_tight (last two rows)
 %   corrections : none
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/BCS_multiplicity_linear_signalMC_e_looseBDT.png}
+  \includegraphics[width=0.75\textwidth]{SR_e_nCandidates_MC_looseBDT_run12.png}
   \caption{Number of $B^{0}$ candidates per event before the best-candidate
   selection, in signal MC (electron channel, \texttt{lgb\_loose} BDT
-  selection). 
+  selection).
   Of the $4\,325\,168$ events, $4\,095\,433$ ($94.7\%$) have a single
   candidate; the average is $\langle N\rangle = 1.057$ candidates per event,
   and $5.31\%$ of the events have more than one.}
@@ -344,11 +345,14 @@ and fewer than $0.4\%$ have three or more.
 Table~\ref{tab:bcs-performance} summarizes the multiplicity and the
 performance of the selection for both lepton channels and both BDT
 selections.
+\AnalysisTBD{the multiplicity and correct-pick table
+(\texttt{tab:bcs-performance}) was removed on Overleaf but is still referred
+to here: restore the table or drop this sentence}
 The correct choice is determined from the fraction of events containing at least one
 truth-matched $B \to D\tau\nu$ candidate in which the selected candidate is
 the truth-matched one.
 The correct choice is found in 80\% percent of the events
-with multiple candidates. 
+with multiple candidates.
 
 
 
@@ -375,49 +379,54 @@ Figs.~\ref{fig:mc-comp-dtaunu-mm2} and \ref{fig:mc-comp-dtaunu-pdl}. Here we sho
 part of the fitting region. In addition, we also show the fit variables in the $B\to D \ell\nu$ normalization region,
 Figs.~\ref{fig:mc-comp-dellnu-mm2} and \ref{fig:mc-comp-dellnu-pdl}.
 
-% PROVENANCE (applies to the four figures below)
+% PROVENANCE (applies to the four panels of the figure below)
 %   status      : PRELIMINARY_RESULT
 %   produced-by : Notebooks/Plotting/ (utilities.mpl-based stacked plotting
 %                 helper; exact notebook/cell not identified)
 %   commit      : ad2f2ec
-%   sample      : MC16rd, Run 1, e channel
+%   sample      : generic MC16rd, Run 1, e channel (confirmed by the analyst)
 %   selection   : offline_cut (Eq. offline-cut); region as captioned
 %   corrections : not confirmed from the image alone
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{Dtaunu_region_MC_mm2_run1e.png}
-  \caption{$\mmiss$, all truth categories, in a $B\to D\tau\nu$-enhanced
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{SR_DtaunuEnh_e_mm2_MC_run1.png}
+    \caption{}
+    \label{fig:mc-comp-dtaunu-mm2}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{SR_DtaunuEnh_e_pDL_MC_run1.png}
+    \caption{}
+    \label{fig:mc-comp-dtaunu-pdl}
+  \end{subfigure}\\[2mm]
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{SR_DellnuEnh_e_mm2_MC_run1.png}
+    \caption{}
+    \label{fig:mc-comp-dellnu-mm2}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{SR_DellnuEnh_e_pDL_MC_run1.png}
+    \caption{}
+    \label{fig:mc-comp-dellnu-pdl}
+  \end{subfigure}
+  \caption{(a)~$\mmiss$, all truth categories, in a $B\to D\tau\nu$-enhanced
   region (Run~1, $e$ channel).
   Per-category mean, standard deviation and a cut efficiency are annotated
   in the legend; several categories overlap substantially with the
-  $D\tau\nu$ shape itself.}
-  \label{fig:mc-comp-dtaunu-mm2}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.85\textwidth]{Dtaunu_region_MC_pDL_run1e.png}
-  \caption{$\pdl$, all truth categories, in the same $B\to D\tau\nu$-enhanced
-  region as Fig.~\ref{fig:mc-comp-dtaunu-mm2} (Run~1, $e$ channel).}
-  \label{fig:mc-comp-dtaunu-pdl}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.85\textwidth]{Dellnu_region_MC_mm2_run1e.png}
-  \caption{$\mmiss$, all truth categories, in a $B\to D\ell\nu$-enhanced
+  $D\tau\nu$ shape itself.
+  (b)~$\pdl$, all truth categories, in the same $B\to D\tau\nu$-enhanced
+  region as Fig.~\ref{fig:mc-comp-dtaunu-mm2} (Run~1, $e$ channel).
+  (c)~$\mmiss$, all truth categories, in a $B\to D\ell\nu$-enhanced
   (normalization) region (Run~1, $e$ channel).
   The normalization mode dominates and peaks near $\mmiss = 0$, as expected
   for a single-neutrino final state, but the signal-like backgrounds
   ($D^{*}\ell\nu$, $D^{**}\ell\nu$, gap) extend across the same range as the
-  $D\tau\nu$-enhanced region of Fig.~\ref{fig:mc-comp-dtaunu-mm2}.}
-  \label{fig:mc-comp-dellnu-mm2}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.85\textwidth]{Dellnu_region_MC_pDL_run1e.png}
-  \caption{$\pdl$, all truth categories, in the same $B\to D\ell\nu$-enhanced
+  $D\tau\nu$-enhanced region of Fig.~\ref{fig:mc-comp-dtaunu-mm2}.
+  (d)~$\pdl$, all truth categories, in the same $B\to D\ell\nu$-enhanced
   region as Fig.~\ref{fig:mc-comp-dellnu-mm2} (Run~1, $e$ channel).}
-  \label{fig:mc-comp-dellnu-pdl}
+  \label{fig:mc-comp-fitvars}
 \end{figure}

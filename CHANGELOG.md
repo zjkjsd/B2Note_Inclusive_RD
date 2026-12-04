@@ -7,6 +7,38 @@ into this one.
 
 ## Version 0.5 (draft) — unreleased
 
+Format tidy-up after the Overleaf revision of 2026-11-19 (prose unchanged), and
+a summary of the analysis repository's `docs/` (branch
+`claude/eager-edison-v1cqhi`, commit `c2bb5c2`) in the appendices:
+- Section files renamed to follow the section order after Control Regions
+  moved before the BBbar section (`07_control_regions`, `08_bbbar_modeling`,
+  `09_signal_extraction`, `10_systematics`); appendix files prefixed with
+  their letter (`appendix_A_variables` ... `appendix_E_bbbar`).
+- Figures renamed `<SR|CR>_<region>_<channel>_<variable>[_MC][_<cut>][_<run>]`
+  (e.g. `CR_q2SB-DMsr_e_mm2_tightBDT_run1.png`); BDT input plots likewise.
+  Channel/run confirmed by the analyst: data/MC plots are e, Run 1; signal-MC
+  plots e, Run 1 + Run 2; generic-MC plots e, Run 1.
+- Single-plot figures grouped into panel figures (`subcaption`): Sec. 3 fit
+  variables (2x2), Sec. 7 q^2 sideband (2x2), D-mass sideband (2), off-resonance
+  (2x2), Sec. 8 BBbar pre/post tuning (2), Sec. 9 l modes and tau modes (2 each).
+  Original labels kept on the panels; captions kept verbatim with (a), (b), ...
+- Fixed: duplicated labels and a duplicated figure in Sec. 7; an extra brace
+  in the Fig. 2 caption; undefined `sec:fit:poi`; blank line in `authors.tex`
+  that stopped a non-interactive build.  Notation made consistent
+  (`\mmiss`, `\pdl`, `\emph`, `Eq.~\eqref`, units GeV^2/c^4 for M^2_miss).
+  Headings: Title Case for sections, sentence case for subsections.
+- ChangeLog in `note.tex` set as an unnumbered section before the to-do list.
+  The Sec. 11 open issues, App. C ROC item and new items now use
+  `\AnalysisTBD`/`\InProgress`, so they appear in the to-do list.
+- New TBDs: Sec. 3 still refers to the deleted `tab:bcs-performance`; Sec. 8
+  describes the old family-weight tuning, deprecated at `c2bb5c2`.
+- New App. C.3 (BDT working-point optimization, from `docs/PLAN_A_SR_BDT_CUT.md`)
+  and App. E (generic-BBbar regions, pre-tuning composition pies per region
+  for e and mu, redrawn at note size from the analysis CSV by the new
+  `scripts/plot_bbbar_composition.py`,
+  reweighting model, tuning status; from `docs/PLAN_B_BBBAR_MODEL.md`,
+  `docs/B2_COMPOSITION_REVIEW.md`).
+
 BDT validation (Sec. 5.5, Appendix C):
 - Data/MC comparison of all 28 candidate BDT input variables (17 used, 11
   dropped for mismodeling) from `figures/BDT_input_vars/`, supplied by the
