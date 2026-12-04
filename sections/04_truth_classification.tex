@@ -74,11 +74,11 @@ and are split by the origin of the pair:
         This is the double-charm/secondary-lepton family: hadronic decays
         such as $B \to D D_{(s)} X$ in which one charm meson decays
         semileptonically and supplies the lepton candidate.
-        
+
   \item Signal-like decays (\texttt{signals}) --- $|\texttt{B0\_mcPDG}| \in
         \{511, 521\}$ \emph{and} the lepton is either a direct daughter of
         that $B$ or the daughter of a $\tau$ from that $B$.
- 
+
 \end{enumerate}
 
 The signal-like sample is then subdivided by the generated first two
@@ -93,7 +93,7 @@ daughters of the $B$:
   \item semileptonic ``gap'' modes, identified by a charged $D^{(*)}$
         together with a $\pi$ or an $\eta$, merged into a single
         \texttt{$D\ell\nu$\_gap} category;
- 
+
 \end{enumerate}
 
 
@@ -113,8 +113,8 @@ The narrow and broad $D^{**}\ell\nu$ categories are combined into a single
 $D^{**}\ell\nu$ template and the broad $D^{**} \ell\nu$ contribution
 is reweighted to account for the gap modes.
 The default gap modes in the generic MC sample are turned off.
-This combined template 
-is relabeled $D^{**}\ell\nu + \text{gap}$. The merger of the narrow/broad into a single $D^{**}\ell\nu$ template may be revised. 
+This combined template
+is relabeled $D^{**}\ell\nu + \text{gap}$. The merger of the narrow/broad into a single $D^{**}\ell\nu$ template may be revised.
 
 The gap-mode configuration is more involved and is described fully in
 Sec.~\ref{sec:bbbar:hierarchy} and Sec.~\ref{sec:fit:templates}; in short, the
@@ -147,12 +147,10 @@ purpose of the reweighting described in Sec.~\ref{sec:bbbar}.
 
 % PROVENANCE
 %   status      : PRELIMINARY_RESULT
-%   produced-by : Notebooks/Plotting/2_Plot_norm_e_run2.ipynb ::
-%                 mpl_mc.plot_pie(); the identical call also appears in
-%                 Notebooks/Plotting/2_Plot_norm_mu_run2.ipynb, so the exact
-%                 run period/channel of this saved image is not confirmed
+%   produced-by : Notebooks/Plotting/ :: mpl_mc.plot_pie() (exact notebook
+%                 not identified)
 %   commit      : ad2f2ec
-%   sample      : MC16rd, run and channel not confirmed (see above)
+%   sample      : generic MC16rd, Run 1, e channel (confirmed by the analyst)
 %   selection   : \texttt{1.855<D\_M<1.885 and lgb\_tight and} the $D^{*}$
 %                 veto \texttt{and fakeD\_prob<0.06}, i.e.\ the nominal
 %                 signal-region working point, not only the $D$-mass window
@@ -160,7 +158,7 @@ purpose of the reweighting described in Sec.~\ref{sec:bbbar}.
 %   corrections : not confirmed from the notebook cell alone
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{MC_composition_signalRegion.png}
+  \includegraphics[width=\textwidth]{SR_e_truthComposition_MC_run1.png}
   \caption{Truth composition of generic MC in
   the signal-enhanced region, with the $D^{*}$ veto applied (left: all categories; right:
   shows background categories only, i.e.\ excluding $D\tau\nu$ and the other

@@ -35,14 +35,15 @@ The templates are built from the same MC categories in both channels.
 %                 repository-wide search for this filename or for a matching
 %                 \texttt{savefig} call, so it is not identified
 %   commit      : ad2f2ec
-%   sample      : generic MC, scaled to $1\,\mathrm{ab}^{-1}$
+%   sample      : generic MC, scaled to $1\,\mathrm{ab}^{-1}$; Run 1, e channel (confirmed
+%                 by the analyst)
 %   selection   : none (\texttt{cut=None} per the plot title); this is a
 %                 pre-selection truth-category shape, not the post-selection
 %                 template shape
 %   corrections : not confirmed from the image alone
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{MC_fitVars_2d.png}
+  \includegraphics[width=\textwidth]{SR_e_mm2VspDL_MC_noCut_run1.png}
   \caption{$\pdl$ versus $\mmiss$ for every generic-MC truth category, before
   any selection.
   This motivates a two-dimensional fit: every category's
@@ -78,7 +79,7 @@ one-dimensional (1D) histogram, which is used for the final PYHF fit.
 For data, we will use the same bins as in the MC templates.
 
 
-\subsection{Templates and Parameter of Interest}
+\subsection{Templates and parameter of interest}
 \label{sec:fit:templates}
 
 Template histograms are filled for each truth category with per-bin statistical
@@ -106,7 +107,7 @@ categories are merged (Sec.~\ref{sec:truth:merging}).
   $D\tau\nu$, $D^{*}\tau\nu$ and $D^{**}\tau\nu$, are from signal MC;
   every other category is taken from generic MC.}
 \vspace{1.0mm}
-  
+
   \label{tab:sensitivity-sample-sizes}
   \small
   \begin{tabular}{l r r}
@@ -131,10 +132,10 @@ categories are merged (Sec.~\ref{sec:truth:merging}).
   \end{tabular}
 \end{table}
 
-Several of the physics signal templates have significant overlap in the fit. 
+Several of the physics signal templates have significant overlap in the fit.
 Examples are shown in Figs.~\ref{fig:MC-ellmodes-mm2}, \ref{fig:MC-ellmodes-pDL} for
 $B\to D\tau \nu$ and $B\to D^{**}\ell \nu$ modes.
-Figs.~\ref{fig:MC-taumodes-mm2},~\ref{fig:MC-taumodes-pDl} compare the 
+Figs.~\ref{fig:MC-taumodes-mm2},~\ref{fig:MC-taumodes-pDl} compare the
 $B\to D\tau \nu$, $D^{*}\tau \nu$ and $B\to D^{**}\tau \nu$ distributions.
 Note that the normalization of the $B\to D^{**}\tau \nu$ modes have been adjusted
 from the DECAY.DEC values and are reweighted to the LHCb $R(D^{**})$ measurement.
@@ -145,43 +146,67 @@ The parameter of interest is the normalization of
 the $B \to D \tau \nu$ template. At the moment, $R(D)$ is therefore not fitted directly; it is derived from the fitted
 signal and normalization yields.
 
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : stacked-histogram plotting helper (exact notebook/cell not identified; plots supplied by the analysts)
+%   commit      : not pinned (supplied directly by the analysts)
+%   sample      : generic MC16rd, Run 1, e channel (confirmed by the analyst)
+%   selection   : Dtau nu-enhanced region as captioned (pDL < 2.7 GeV/c for M2miss, M2miss > 1.7 GeV^2/c^4 for pDL)
+%   corrections : not confirmed from the images alone
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/MC_ellModes_mm2.png}
-  \caption{Comparison of $MM^2$ distributions for $B\to D^{**} \ell \nu$, gap modes, and $B\to D\tau \nu$. The gap modes
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{SR_DtaunuEnh_e_mm2_MC_ellModes_run1.png}
+    \caption{}
+    \label{fig:MC-ellmodes-mm2}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{SR_DtaunuEnh_e_pDL_MC_ellModes_run1.png}
+    \caption{}
+    \label{fig:MC-ellmodes-pDL}
+  \end{subfigure}
+  \caption{(a)~Comparison of $\mmiss$ distributions for $B\to D^{**} \ell \nu$, gap modes, and $B\to D\tau \nu$. The gap modes
   are taken from DECAY.DEC and hence are $B\to D^{(*)}\eta\ell \nu$. The current version of
-  the fit {\it does not} use the DECAY.DEC gap modes. 
-  The distributions are shown in the signal enhanced region, 
-  $|p_D| +|p_l| < 2.7 GeV$ }
-  \label{fig:MC-ellmodes-mm2}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.75\textwidth]{figures/MC_ellModes_pDL.png}
-  \caption{Comparison of $|p_D|+|p_l|$ distributions for $B\to D^{**} \ell \nu$, gap modes, and $B\to D\tau \nu$.
+  the fit \emph{does not} use the DECAY.DEC gap modes.
+  The distributions are shown in the signal enhanced region,
+  $\pdl < 2.7$~GeV$/c$
+  (b)~Comparison of $\pdl$ distributions for $B\to D^{**} \ell \nu$, gap modes, and $B\to D\tau \nu$.
   The gap modes are taken from DECAY.DEC and hence are $B\to D^{(*)}\eta\ell \nu$.
   The current version of
-  the fit {\it does not} use the DECAY.DEC gap modes. 
-  The distributions are shown in the signal enhanced region, $MM^2>1.7~ GeV$}
-  \label{fig:MC-ellmodes-pDL}
+  the fit \emph{does not} use the DECAY.DEC gap modes.
+  The distributions are shown in the signal enhanced region, $\mmiss > 1.7~\mathrm{GeV}^{2}/c^{4}$}
+  \label{fig:MC-ellmodes}
 \end{figure}
 
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : stacked-histogram plotting helper (exact notebook/cell not identified; plots supplied by the analysts)
+%   commit      : not pinned (supplied directly by the analysts)
+%   sample      : signal MC16rd (D tau nu, D* tau nu, D** tau nu samples), Run 1 + Run 2, e channel (confirmed by the analyst)
+%   selection   : Dtau nu-enhanced region as captioned
+%   corrections : D** tau nu branching fractions reweighted to the LHCb R(D**) value (per caption)
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/MC_tauModes_mm2.png}
-  \caption{Comparison of $MM^2$ distributions for $B\to D^{**} \tau \nu$, $B\to D^*\tau \nu$, and $B\to D\tau \nu$. The $D^{**}\tau \nu$ BFs are reweighted to correspond to the LHCb $R(D^{**})$ value.
-  The distributions are shown in the signal enhanced region, $|p_D| +|p_l| < 2.7 ~GeV$}
-  \label{fig:MC-taumodes-mm2}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.75\textwidth]{figures/MC_tauModes_pDL.png}
-  \caption{Comparison of $|p_D|+|p_l|$ distributions for $B\to D^{**} \tau \nu$, $B\to D^*\tau \nu$, and $B\to D\tau \nu$.
-  The $D^{**}\tau \nu$ BFs are reweighted to correspond to the LHCb $R(D^{**}\ell \nu$ value.
-  The distributions are shown in the signal enhanced region, $MM^2> 1.7~GeV$}
-  \label{fig:MC-taumodes-pDl}
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{SR_DtaunuEnh_e_mm2_MC_tauModes_run12.png}
+    \caption{}
+    \label{fig:MC-taumodes-mm2}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{SR_DtaunuEnh_e_pDL_MC_tauModes_run12.png}
+    \caption{}
+    \label{fig:MC-taumodes-pDl}
+  \end{subfigure}
+  \caption{(a)~Comparison of $\mmiss$ distributions for $B\to D^{**} \tau \nu$, $B\to D^*\tau \nu$, and $B\to D\tau \nu$. The $D^{**}\tau \nu$ BFs are reweighted to correspond to the LHCb $R(D^{**})$ value.
+  The distributions are shown in the signal enhanced region, $\pdl < 2.7$~GeV$/c$
+  (b)~Comparison of $\pdl$ distributions for $B\to D^{**} \tau \nu$, $B\to D^*\tau \nu$, and $B\to D\tau \nu$.
+  The $D^{**}\tau \nu$ BFs are reweighted to correspond to the LHCb $R(D^{**}\ell \nu)$ value.
+  The distributions are shown in the signal enhanced region, $\mmiss > 1.7~\mathrm{GeV}^{2}/c^{4}$}
+  \label{fig:MC-taumodes}
 \end{figure}
 
 
@@ -269,7 +294,7 @@ fixed to \texttt{normsys} (above)}
 \paragraph{MC statistical uncertainty.}
 All samples in a channel share a single \texttt{staterror} modifier name,
 \texttt{mcStat\_ch$n$}, so the MC statistical uncertainty is treated as a
-constrained nuisance parameter per channel per bin rather than as an independent nuisance parameter per sample. 
+constrained nuisance parameter per channel per bin rather than as an independent nuisance parameter per sample.
 This is the ``lite'' Beeston--Barlow treatment \cite{Barlow:1993dm}.
 We note that the Belle II semileptonic-tagged $R(D^{(*)})$ paper used the same treatment \cite{Belle-II:2025yjp}.
 
@@ -278,7 +303,7 @@ We note that the Belle II semileptonic-tagged $R(D^{(*)})$ paper used the same t
 \label{sec:fit:validation}
 
 We determine the $R(D)$ sensitivity using an Asimov fit.
-The results are given in Sec.~\ref{sec:results}. 
+The results are given in Sec.~\ref{sec:results}.
 The method is to fit the Asimov dataset (the exact
 sum of all template samples) once per channel with every \emph{constrained}
 modifier (\texttt{normsys}, \texttt{staterror}) fixed while the free

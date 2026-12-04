@@ -6,7 +6,7 @@
 %   selection   : tuning region of Eq. (bbbar-region)
 %   corrections : PID, generic-MC luminosity 0.25, fixed fake-D and
 %                 semileptonic weights
-\section{Generic-$B\bar{B}$ Background Modeling and Data/MC comparisons}
+\section{Generic-$B\bar{B}$ Background Modeling and Data/MC Comparisons}
 \label{sec:bbbar}
 
 Generic $B\bar{B}$ events in which a true $D$ and a true lepton are
@@ -39,7 +39,7 @@ branching-fraction correction (Appendix~\ref{app:categories:bf}).
 We separate externally constrained (measured branching
 fractions) from unmeasured hadronic modes, which are the majority.
 We group the unmeasured modes by a
-variable, multiplicity, which determines the signal side missing-mass squared and 
+variable, multiplicity, which determines the signal side missing-mass squared and
 $p_D + p_\ell$ distributions.
 
 \subsection{$B\bar{B}$ background normalization versus internal composition}
@@ -54,8 +54,8 @@ constraints is not possible with the available statistics.
 \label{sec:bbbar:tuning}
 Five family weights are fitted by minimizing a binned Poisson deviance
 between data and weighted MC, using Optuna (TPE sampler, \texttt{MedianPruner})
-followed by iminuit MIGRAD/HESSE/MINOS. All other backgrounds including the 
-\texttt{BBbar\_semileptonic} background are fixed. 
+followed by iminuit MIGRAD/HESSE/MINOS. All other backgrounds including the
+\texttt{BBbar\_semileptonic} background are fixed.
 
 
 The tuning region is
@@ -70,7 +70,7 @@ $p_{\ell} < 4$ (Sec.~\ref{sec:recon:offline}).
 
 
 We fit $\mmiss \times \pdl$ in the $B\bar{B}$-background-enhanced region and
-find 
+find
 \vspace{2mm}
 
 % PROVENANCE
@@ -102,31 +102,42 @@ Unmeasured 5$+$-body     & $0.027^{+0.046}_{-0.026}$ & $0.046^{+0.065}_{-0.045}$
 \end{table}
 
 
-Figs.~\ref{fig:CR-BDTsb-mm2-pretuned} and ~\ref{fig:CR-BDTsb-mm2-post-tuned}
-show the $MM^2$ distributions in the BDT sideband (defined by~\ref{eq:bbbar-region}) for $B\bar{B}$ background,
+Figs.~\ref{fig:CR-BDTsb-mm2-pretuned} and~\ref{fig:CR-BDTsb-mm2-post-tuned}
+show the $\mmiss$ distributions in the BDT sideband (defined by Eq.~\eqref{eq:bbbar-region}) for $B\bar{B}$ background,
 before and after $B\bar{B}$ category reweighting (given in Table~\ref{tab:bg_weights} ).
-The large data/MC discrepancy in Fig.~\ref{fig:CR-BDTsb-mm2-pretuned} 
+The large data/MC discrepancy in Fig.~\ref{fig:CR-BDTsb-mm2-pretuned}
 is greatly reduced. However, there remain some discrepancies, which should be taken into
 account in the systematic uncertainty.
 
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : data/MC stacked-plotting helper (exact notebook/cell not identified; plots supplied by the analysts)
+%   commit      : not pinned (supplied directly by the analysts)
+%   sample      : Proc16 + MC16rd, Run 1, e channel (confirmed by the analyst)
+%   selection   : tuning region of Eq. (bbbar-region)
+%   corrections : PID; generic-MC luminosity 0.25; panel (b) also the tuned BBbar family weights of Table tab:bg_weights
 \begin{figure}[htbp]
   \centering
-\includegraphics[width=1.0\textwidth]{figures/CR_BDTsb_mm2_pre-tuned.png}
-  \caption{$MM^2$ in the BDT sideband for $B\bar{B}$ background before tuning. We identify a problem with $B\bar{B}$ background modeling in the MC simulation.}  
-  \label{fig:CR-BDTsb-mm2-pretuned}
-\end{figure}
-
-
-\begin{figure}[htbp]
-  \centering
-\includegraphics[width=1.0\textwidth]{figures/CR_BDTsb_mm2_post-tuned.png}
-  \caption{ $MM^2$ in the BDT sideband for $B\bar{B}$ background after tuning}  
-  \label{fig:CR-BDTsb-mm2-post-tuned}
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_BDTsb_e_mm2_preTuning_run1.png}
+    \caption{}
+    \label{fig:CR-BDTsb-mm2-pretuned}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_BDTsb_e_mm2_postTuning_run1.png}
+    \caption{}
+    \label{fig:CR-BDTsb-mm2-post-tuned}
+  \end{subfigure}
+  \caption{(a)~$\mmiss$ in the BDT sideband for $B\bar{B}$ background before tuning. We identify a problem with $B\bar{B}$ background modeling in the MC simulation.
+  (b)~$\mmiss$ in the BDT sideband for $B\bar{B}$ background after tuning}
+  \label{fig:CR-BDTsb-mm2}
 \end{figure}
 
 
 The fitted background weights for the $e$ and $\mu$ channels are summarized
-in Table~\ref{tab:bg_weights}. Uncertainties are MINOS intervals. 
+in Table~\ref{tab:bg_weights}. Uncertainties are MINOS intervals.
 In both channels the unmeasured 2-body and 4-body weights are small
 indicating no significant contribution from
 these components. The dominant floating background is the unmeasured 3-body
@@ -134,7 +145,7 @@ mode, with fitted weights of $0.765^{+0.114}_{-0.118}$ ($e$ channel) and
 $0.583^{+0.202}_{-0.204}$ ($\mu$ channel). The weights from the $\sim 60$ measured hadronic modes
 exceed unity in both channels, at $2.264 \pm 0.057$ and
 $1.925^{+0.111}_{-0.112}$, respectively, suggesting an underestimate of
-this background in the nominal MC simulation. 
+this background in the nominal MC simulation.
 
 
 Weights are derived separately for each run period and channel.
@@ -148,6 +159,13 @@ For the combined \texttt{run1+run2} fit the differing fake-$D$ normalizations
 
 Although a perfect solution for the $B\bar{B}$ background weights has not been obtained, there is improved
 agreement with the track multiplicity distribution in the ROE after reweighting. The large uncertainties on the $B \bar{B}$ weights must be included in the final systematic error on $R(D)$.
+
+\InProgress{this section and Table~\ref{tab:bg_weights} describe the
+previous family-weight tuning, which the analysis repository (commit
+\texttt{c2bb5c2}) has deprecated and replaced by a joint fit of the
+correct-charge and wrong-charge control regions with a decay-table-based
+model, summarized in Appendix~\ref{app:bbbar}; update this section once the
+new tuning is reviewed}
 
 
 

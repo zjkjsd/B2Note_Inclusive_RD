@@ -19,16 +19,16 @@
 This section reports an Asimov MC sensitivity
 study. The fitted data is the sum of all template samples, so the
 fitted normalizations are expected to return $1$ and constrained nuisance
-parameters $0$. Here we determine the uncertainty on 
-the $B\to D\tau\nu$ normalization (Sec.~\ref{sec:fit:poi}).
+parameters $0$. Here we determine the uncertainty on
+the $B\to D\tau\nu$ normalization (Sec.~\ref{sec:fit:templates}).
 
-The method is described in Sec.~\ref{sec:fit:validation}: we fit the data with 
+The method is described in Sec.~\ref{sec:fit:validation}: we fit the data with
 the normalizations ($D\ell\nu$, $D^{*}\ell\nu$, $D^{**}\ell\nu$~+~gap,
-\texttt{bkg\_fakeD}) floating while the normalizations and shapes for the 
- backgrounds and the normalizations of the $D^*\tau \nu$ and $D^{**} \tau \nu$ components are fixed. 
+\texttt{bkg\_fakeD}) floating while the normalizations and shapes for the
+ backgrounds and the normalizations of the $D^*\tau \nu$ and $D^{**} \tau \nu$ components are fixed.
 This initial fit gives the data-statistics
-uncertainty. 
-We then free each normalization or shape (i.e. "PYHF modifier") within its constraint and then
+uncertainty.
+We then free each normalization or shape (i.e.\ ``PYHF modifier'') within its constraint and then
 calculate its systematic contribution to the quadrature difference between
 the new and previous returned uncertainty in $R(D)$.
 Electron and muon channels are fit separately. The two resulting
@@ -71,7 +71,7 @@ uncertainties are combined at the end (below) rather than fit jointly.
 \end{table}
 
 
-\paragraph{Electron/Muon Channel Combination.}
+\paragraph{Electron/muon channel combination.}
 The electron channel is more sensitive than the muon
 channel: the tighter muon momentum requirement and the KLM acceptance ($p_{\mu} > 0.6$\,GeV$/c$
 versus $p_{e} > 0.3$\,GeV$/c$, Sec.~\ref{sec:reconstruction}) remove a larger
@@ -87,28 +87,28 @@ for the $14.5\%$ and $22.1\%$ above.
 Systematic correlations between the electron and muon channels have been neglected so far.
 
 \subsection{Box-opening strategy}
-\label{sec:validation:unblinding}
+\label{sec:results:unblinding}
 
-{The unblinding plan will be determined by the referees once a paper draft is available.  A staged (10\%)
-unblinding could be a discussion item.}
+The unblinding plan will be determined by the referees once a paper draft is available.  A staged (10\%)
+unblinding could be a discussion item.
 
 \subsection{Known open issues}
-\label{sec:validation:issues}
+\label{sec:results:issues}
 
 The following technical points still need to be resolved:
 \begin{itemize}
-  \item $E_{\mathrm{cms}}$ and experiment-level data/MC discrepancies in
+  \item \AnalysisTBD{$E_{\mathrm{cms}}$ and experiment-level data/MC discrepancies in
         several Run~1 and Run~2 experiments, hypothesized to originate from
-        background-overlay run mismatches.
-  \item A fixed, non-run-dependent $B\bar{B}$ cross section in MC16rd despite
-        the $E_{\mathrm{cms}}$ drift across the data-taking period.
+        background-overlay run mismatches.}
+  \item \AnalysisTBD{A fixed, non-run-dependent $B\bar{B}$ cross section in MC16rd despite
+        the $E_{\mathrm{cms}}$ drift across the data-taking period.}
   \item Slow-$\pi^{0}$ efficiency corrections for the $D^{*}$ veto region,
         pending an updated MC16rd table.
 \end{itemize}
 
 \subsection{Use of AI in preparation of this B2Note}
-We used Claude (Anthropic) to convert the original Python Code and presentations 
-to the working group for this analysis into 
+We used Claude (Anthropic) to convert the original Python Code and presentations
+to the working group for this analysis into
 a first draft of a B2Note in Overleaf. Extensive editing and rewriting of the B2Note was required
 after the initial conversion. We frequently used GRAMMARLY for text editing
 and language suggestions. Claude was used as a code reviewer and found several bugs.

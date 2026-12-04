@@ -1,0 +1,203 @@
+% PROVENANCE (section-level)
+%   status      : ANALYSIS_DECISION unless marked otherwise (the model and
+%                 the regions are agreed; the new tuning is implemented and
+%                 its first run is not yet reviewed)
+%   produced-by : docs/PLAN_B_BBBAR_MODEL.md (regions, model parameters),
+%                 docs/B2_COMPOSITION_REVIEW.md (composition, distances),
+%                 docs/B1_MODEL_CODE_REVIEW.md (model code M1-M6),
+%                 scripts/tools/bbbar_model.py, scripts/5_BBbkg_tuning.py
+%   commit      : c2bb5c2 (branch claude/eager-edison-v1cqhi; newer than the
+%                 ad2f2ec pinned in the main text)
+%   sample      : MC16rd generic MC, Run 1 + Run 2, e and mu
+%   selection   : per region, Table tab:bbbar-regions
+%   corrections : PID; every B decay weighted by its nominal c
+\section{Generic-$B\bar{B}$ Background Reweighting and Systematics}
+\label{app:bbbar}
+
+This appendix summarizes the new generic-$B\bar{B}$ background model that
+is being developed in the analysis repository to replace the family-weight
+tuning of Sec.~\ref{sec:bbbar}.
+It applies to the two generic-$B\bar{B}$ categories,
+\texttt{bkg\_combinatorial} (comb) and \texttt{bkg\_hadronicB\_secondaryL}
+(hadB).
+The goal is to predict the comb + hadB background in the signal region from
+control regions with a physics-based correction of the generator, and to
+obtain an uncertainty that the signal-region fit can use.
+
+\subsection{Signal and control regions}
+\label{app:bbbar:regions}
+
+The regions are defined by the charge combination of the reconstructed $D$
+and lepton, correct charge (CC, as for signal) or wrong charge (WC, same
+sign), and by the BDT selection (Table~\ref{tab:bbbar-regions}).
+The best-candidate selection is applied after the BDT selection in every
+region, and all regions use the $D$-mass signal region of
+Eq.~\eqref{eq:dmass-windows}.
+
+% PROVENANCE
+%   status      : ANALYSIS_DECISION
+%   produced-by : docs/PLAN_B_BBBAR_MODEL.md, section 2; utilities.py
+%                 (lgb_tight, lgb_comb)
+%   commit      : c2bb5c2
+%   sample      : n/a (definitions)
+%   selection   : as listed
+%   corrections : n/a
+\begin{table}[htbp]
+  \centering
+  \caption{Signal region and generic-$B\bar{B}$ control regions.
+  \texttt{lgb\_tight} is the nominal selection of Eq.~\eqref{eq:lgb-tight}
+  and \texttt{lgb\_comb} the combinatorial-enriched selection of
+  Appendix~\ref{app:selections:cuts}.}
+  \label{tab:bbbar-regions}
+  \small
+  \begin{tabular}{l l l p{0.42\textwidth}}
+    \hline
+    Region & Charge & BDT selection & Role \\
+    \hline
+    SR       & CC & \texttt{lgb\_tight} & signal region; where the prediction is needed (MC only) \\
+    CC-comb  & CC & \texttt{lgb\_comb}  & tuning region \\
+    WC-comb  & WC & \texttt{lgb\_comb}  & tuning region: a different mix of the same physics \\
+    WC-tight & WC & \texttt{lgb\_tight} & validation only: checks that the tuned model extrapolates into the BDT region of the SR \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Composition of the generic-$B\bar{B}$ background}
+\label{app:bbbar:composition}
+
+Figure~\ref{fig:bbbar-composition} shows the comb + hadB background in the
+four regions, split by how the new model treats each $B$ decay.
+For a comb event both $B$ decays are counted, the one that produced the $D$
+(top rows) and the one that produced the lepton (bottom rows); a hadB event
+has a single $B$ that produces both.
+The $B$ that produced the $D$ is more than $90\%$ hadronic in every region.
+The $B$ that produced the lepton is mostly hadronic in CC-comb and in the
+SR, but about $75\%$ semileptonic in WC-comb, which is why the wrong-charge
+sample adds information to the tuning.
+The composition of WC-tight is close to that of WC-comb and not to that of
+the SR, so as a check of the SR it tests the extrapolation in the BDT
+output rather than the SR composition itself.
+
+To quantify the similarity of two regions $X$ and $Y$ the composition
+distance $D(X,Y) = \sqrt{\sum_{c} (f_{X,c} - f_{Y,c})^{2}}$ is used, where
+$f_{X,c}$ is the share of the comb + hadB yield of $X$ in model class $c$.
+Over all classes, $D(\text{CC-comb},\text{SR}) = 7.1\%$,
+$D(\text{SR},\text{WC-comb}) = 16.7\%$ and
+$D(\text{SR},\text{WC-tight}) = 19.7\%$.
+After the corrections of the full model, which follow most of these
+differences, the remaining distances are $1.7\%$, $6.1\%$ and $8.2\%$,
+respectively.
+They enter the transfer uncertainty from the tuning regions to the SR.
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : scripts/tools/plot_bbbar_composition_pies.py (shares in
+%                 csv_output/bbbar_composition_pie_shares.csv; distances in
+%                 csv_output/bbbar_composition_distances.csv and
+%                 docs/B2_COMPOSITION_REVIEW.md, rerun of 2026-12-02)
+%   commit      : c2bb5c2 (figure first committed in e8dca96)
+%   sample      : generic MC16rd, Run 1 + Run 2, e (a) and mu (b)
+%   selection   : per region, Table tab:bbbar-regions; D-mass signal region
+%   corrections : PID; every B decay weighted by its nominal c, model
+%                 parameters at their start values
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.7\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-WCcomb-WCtight-SR_e_BBbarComposition_MC_run12.png}
+    \caption{}
+    \label{fig:bbbar-composition-e}
+  \end{subfigure}\\[2mm]
+  \begin{subfigure}[t]{0.7\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-WCcomb-WCtight-SR_mu_BBbarComposition_MC_run12.png}
+    \caption{}
+    \label{fig:bbbar-composition-mu}
+  \end{subfigure}
+  \caption{Composition of the generic-$B\bar{B}$ background (comb + hadB)
+  by model treatment in the four regions of Table~\ref{tab:bbbar-regions},
+  for the (a)~electron and (b)~muon channels (generic MC, Run~1 + Run~2).
+  Top row of each panel: the $B$ that produced the $D$ (comb $D$ side and
+  hadB); bottom row: the $B$ that produced the lepton (comb lepton side).
+  The key below the pies lists the decays in each slice and the model
+  weight and parameters that act on them.
+  Every $B$ decay is weighted by its nominal correction $c$ and the model
+  parameters are at their start values.}
+  \label{fig:bbbar-composition}
+\end{figure}
+
+\subsection{Reweighting model}
+\label{app:bbbar:model}
+
+The model turns the generator truth of each comb or hadB event into a
+weight with a small number of parameters, each attached to one step of the
+decay chain, so that the factors multiply and the same rule can be applied
+in every region.
+
+\begin{itemize}
+  \item Every exclusive line of the generator decay table is compared with
+        the PDG, and receives a correction
+        $c = \mathcal{B}_{\mathrm{PDG}}/\mathcal{B}_{\mathrm{MC}}$ with
+        uncertainty $\sigma_{c}$ ($c = 1 \pm 1$ for lines without a
+        measurement).
+        The $c$ are applied as nominal event weights in all regions.
+        Their uncertainties are not free parameters: toys of all $c$ are
+        propagated through the tuning into the SR prediction and enter the
+        SR fit as a few eigenvector nuisance parameters.
+  \item The parameters of Table~\ref{tab:bbbar-model} act on the classes of
+        decays without a direct measurement.
+\end{itemize}
+
+% PROVENANCE
+%   status      : ANALYSIS_DECISION
+%   produced-by : docs/PLAN_B_BBBAR_MODEL.md, section 4 (parameter table);
+%                 scripts/tools/bbbar_model.py (ModelWeights)
+%   commit      : c2bb5c2
+%   sample      : n/a (model definition)
+%   selection   : n/a
+%   corrections : n/a
+\begin{table}[htbp]
+  \centering
+  \caption{Parameters of the generic-$B\bar{B}$ reweighting model and their
+  priors.}
+  \label{tab:bbbar-model}
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth}}
+    \hline
+    Parameter & Acts on & Prior \\
+    \hline
+    $N_{1}$ & unmeasured hadronic $B$ decays with one charm quark ($b \to c$) & free \\
+    $N_{2}$ & unmeasured hadronic $B$ decays with a $c\bar{c}$ pair ($b \to c\bar{c}s(d)$) & $0.93 \pm 0.13$ \\
+    $\varepsilon$ & isospin split of the PYTHIA single-charm decays & $0.2 \pm 0.2$ \\
+    $\theta$ & direct-$D^{\pm}$ share of the $D^{(*)}\bar{D}^{(*)}K^{*}$ family (rate conserving) & $-0.35 \pm 0.35$ \\
+    $r_{s}$ & $D_{s}$ class of the double-charm decays & $1.00 \pm 0.25$ \\
+    $a$ & multiplicity slope of all PYTHIA decays, $\exp(a\,n)$ & free \\
+    $r_{\mathrm{SL}}$ & $D$, $D^{*}$, $D_{1}$, $D_{2}^{*}$ $\ell\nu$ (and their $\tau\nu$ modes) & $1.00 \pm 0.05$ \\
+    $r_{\mathrm{broad+gap}}$ & broad $D^{**}\ell\nu$ and the gap modes & lognormal, $\sigma_{\ln} = 0.62$ \\
+    gap nuisances & $D/D^{*}$ and $\eta/\pi\pi$ splits, non-resonant $D^{(*)}\pi\ell\nu$, gap shape & $\pm 50\%$ splits; non-resonant fraction in $[0,1]$; shape $0 \pm 1$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Tuning and status}
+\label{app:bbbar:status}
+
+The model parameters are determined in a single binned likelihood fit
+(iminuit) to data in CC-comb and WC-comb, joint for the electron and muon
+channels, in $\mmiss$ and $\pdl$, with the physics parameters shared and
+per-channel normalization nuisance parameters for the fake-$D$, continuum
+and fake-track backgrounds.
+The MC statistical uncertainty is treated with the Beeston--Barlow-lite
+method.
+The fit is first checked for closure on its own Asimov data set.
+WC-tight is not used in the tuning; it validates the result.
+
+\InProgress{the new tuning is implemented (\texttt{scripts/5\_BBbkg\_tuning.py})
+and its first run on data is being reviewed; the tuned parameters, their
+covariance and the validation in WC-tight will be added here, and the
+resulting prior will replace the fixed generic-$B\bar{B}$ normalizations of
+the fit (Sec.~\ref{sec:fit:modifiers})}
+
+\AnalysisTBD{global $K_{L}$ check: the sensitivity of $R(D)$ to a plausible
+$K_{L}$ mismodeling, which affects every component and is therefore not part
+of this model, is planned but not started}

@@ -1,0 +1,213 @@
+\section{Control Regions and Data/MC Comparisons}
+\label{sec:validation}
+
+The $B\to D\tau\nu$ signal region is blinded. Here we examine control regions and make
+data/MC comparisons.
+
+
+% PROVENANCE
+%   status      : ANALYSIS_DECISION
+%   produced-by : utilities.py (Dst_veto_cut line 87, lgb_comb line 83,
+%                 offline_cut line 85); Recon_scripts/2_Reconstruction.py
+%                 (wrong-charge sample, lines 470-556)
+%   commit      : ad2f2ec
+%   sample      : MC16rd + Proc16/Prompt16, Run 1 + Run 2, e and mu
+%   selection   : per row
+%   corrections : PID; generic-MC luminosity 0.25
+\begin{table}[htbp]
+  \centering
+  \caption{Control regions and their uses.}
+  \label{tab:control-regions}
+  \small
+  \begin{tabular}{p{0.30\textwidth} p{0.62\textwidth}}
+    \hline
+    Region & Intended test \\
+    \hline
+    $q^{2} < 3~\mathrm{GeV}^{2}/c^{4}$ &
+      $B \to D \ell \nu$ dominant. Tests the modeling of the two fit
+      observables where the normalization mode is enhanced \\
+    $D^{*}$ veto region, $0.135 < \Delta M < 0.145$ &
+      $B \to D^{*} \ell \nu$ dominant. Tests the largest signal-like
+      background. Currently limited by the missing slow-$\pi^{0}$ efficiency
+      correction (Sec.~\ref{sec:recon:dstveto}). May be used for a $B\to D^*\tau\nu$ consistency check. \\
+    $\Upsilon(4S)$ off-resonance &
+      Continuum modeling and its normalization. The only region with no
+      $B\bar{B}$ contribution at all \\
+    Combinatorial-enriched region (\texttt{lgb\_comb}) &
+      Generic-$B\bar{B}$ modeling. Note that this is \emph{not} the region in
+      which the weights were fitted; see
+      Sec.~\ref{sec:bbbar:tuning} \\
+$D$-mass sidebands &
+      Fake-$D$ modeling. Unlike the others this region is also a fit
+      channel, but can be used to check data/MC agreement \\
+    Wrong-charge sample &
+      Intended as a generic-$B\bar{B}$ cross-check, but has significantly different physics composition (in the end, this sample is not used)\\
+
+    \hline
+  \end{tabular}
+\end{table}
+
+
+
+
+\subsection{Data/MC control-region comparisons}
+\label{sec:validation:prelim}
+
+Figures~\ref{fig:prefit-mD-q2sb}--\ref{fig:prefit-pl-q2sb-dsig} show
+data/MC comparisons, before the yield extraction fit, in the $q^{2} < 3~\mathrm{GeV}^{2}/c^{4}$
+sideband region of Table~\ref{tab:control-regions}.
+These are \emph{prefit, not postfit}, comparisons: no normalization has yet been
+fitted to data.
+
+Figures~\ref{fig:CR-DMsb-mm2},~\ref{fig:CR-DMsb-pDl}
+show the fitting variables for the $D$ mass sideband in data and MC. We use Run-1 data and MC.
+Discrepancies may be due to the contribution of $B\bar{B}$ background.
+
+Figures~\ref{fig:CR-offres-DMsr-mm2},~\ref{fig:CR-offres-DMsr-pDl},~\ref{fig:CR-offres-DMsb-mm2},
+\ref{fig:CR-offres-DMsb-pDl} show comparisons between MC simulation and data for the Run-1 off-resonance samples.
+These plots show some differences, which will be corrected for by reweighting. We assign a systematic uncertainty
+due to continuum modeling.
+
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : a utilities.mpl-based data/MC stacked-plotting helper
+%                 (exact notebook/cell not identified)
+%   commit      : ad2f2ec
+%   sample      : Proc16 + MC16rd, Run 1, e channel
+%   selection   : q2 < 3 GeV^2/c^4; panel (a) full D-mass range, panels
+%                 (b)-(d) D-mass signal region; lgb_tight (Eq. lgb-tight)
+%   corrections : PID; generic-MC luminosity 0.25
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_q2SB_e_mD_tightBDT_run1.png}
+    \caption{}
+    \label{fig:prefit-mD-q2sb}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_q2SB-DMsr_e_mm2_tightBDT_run1.png}
+    \caption{}
+    \label{fig:prefit-mm2-q2sb-dsig}
+  \end{subfigure}\\[2mm]
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_q2SB-DMsr_e_pDL_tightBDT_run1.png}
+    \caption{}
+    \label{fig:prefit-pdl-q2sb-dsig}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_q2SB-DMsr_e_pL_tightBDT_run1.png}
+    \caption{}
+    \label{fig:prefit-pl-q2sb-dsig}
+  \end{subfigure}
+  \caption{(a)~$D$ candidate mass in the $q^{2} < 3~\mathrm{GeV}^{2}/c^{4}$ sideband, after the nominal
+  \texttt{lgb\_tight} selection.
+  Good prefit agreement (reduced $\chi^{2} = 1.07$) in a region where the
+  normalization mode dominates.
+  (b)~$\mmiss$ in the $q^{2} < 3~\mathrm{GeV}^{2}/c^{4}$ sideband, $D$-mass \emph{signal} region,
+  after \texttt{lgb\_tight}.
+  Reduced $\chi^{2} = 6.5$; data are below the prediction in the tail,
+  unlike the good agreement of Fig.~\ref{fig:prefit-mD-q2sb} in the same
+  $q^{2}$ sideband for the $D$-mass variable. No reweighting of the $D^{**}$ component has been included, which may explain the discrepancy for high $\mmiss$.
+  (c)~$\pdl$ in the same $q^{2}$ sideband as Fig.~\ref{fig:prefit-mm2-q2sb-dsig}.
+  Good prefit agreement is found (reduced $\chi^{2} = 0.56$).
+  (d)~Lepton momentum for the electron channel in the same $q^{2}$ sideband region of
+  Fig.~\ref{fig:prefit-mm2-q2sb-dsig}.
+  Good prefit data/MC agreement (reduced $\chi^{2} = 0.80$) is found.}
+  \label{fig:CR-q2sb}
+\end{figure}
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : data/MC stacked-plotting helper with the normalization and
+%                 shape (delta) summary of utilities.excess_variance; exact
+%                 notebook/cell not identified (plots supplied by the analysts)
+%   commit      : not pinned (supplied directly by the analysts)
+%   sample      : Proc16 + MC16rd, Run 1, e channel (confirmed by the analyst)
+%   selection   : D-mass sidebands; lgb_tight (Eq. lgb-tight)
+%   corrections : PID; generic-MC luminosity 0.25 (not confirmed from the images alone)
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.85\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_DMsb_e_mm2_tightBDT_run1.png}
+    \caption{}
+    \label{fig:CR-DMsb-mm2}
+  \end{subfigure}\\[2mm]
+  \begin{subfigure}[t]{0.85\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_DMsb_e_pDL_tightBDT_run1.png}
+    \caption{}
+    \label{fig:CR-DMsb-pDl}
+  \end{subfigure}
+  \caption{(a)~$\mmiss$ in the $D$-mass sideband, \emph{with} the final multi-class BDT selection.
+  (b)~$\pdl$ in the $D$-mass sideband \emph{with} the final multi-class BDT selection}
+  \label{fig:CR-DMsb}
+\end{figure}
+
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : data/MC stacked-plotting helper with the normalization and
+%                 shape (delta) summary of utilities.excess_variance; exact
+%                 notebook/cell not identified (plots supplied by the analysts)
+%   commit      : not pinned (supplied directly by the analysts)
+%   sample      : off-resonance Proc16 data + MC16rd, Run 1, e channel (confirmed by the analyst)
+%   selection   : off-resonance; lgb_tight (Eq. lgb-tight)
+%   corrections : PID; generic-MC luminosity 0.25 (not confirmed from the images alone)
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{CR_offres_e_mD_tightBDT_run1.png}
+  \caption{$D$ candidate mass distribution for off-resonance data \emph{with} the final multi-class BDT selection.}
+  \label{fig:CR-offres-DM}
+\end{figure}
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : data/MC stacked-plotting helper with the normalization and
+%                 shape (delta) summary of utilities.excess_variance; exact
+%                 notebook/cell not identified (plots supplied by the analysts)
+%   commit      : not pinned (supplied directly by the analysts)
+%   sample      : off-resonance Proc16 data + MC16rd, Run 1, e channel (confirmed by the analyst)
+%   selection   : off-resonance; D-mass signal region (a, b) and sidebands (c, d); lgb_tight
+%   corrections : PID; generic-MC luminosity 0.25 (not confirmed from the images alone)
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_offres-DMsr_e_mm2_tightBDT_run1.png}
+    \caption{}
+    \label{fig:CR-offres-DMsr-mm2}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_offres-DMsr_e_pDL_tightBDT_run1.png}
+    \caption{}
+    \label{fig:CR-offres-DMsr-pDl}
+  \end{subfigure}\\[2mm]
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_offres-DMsb_e_mm2_tightBDT_run1.png}
+    \caption{}
+    \label{fig:CR-offres-DMsb-mm2}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_offres-DMsb_e_pDL_tightBDT_run1.png}
+    \caption{}
+    \label{fig:CR-offres-DMsb-pDl}
+  \end{subfigure}
+  \caption{(a)~$\mmiss$ distribution in the $D$ mass signal region for off-resonance data \emph{with} the final
+  multi-class BDT selection. We identify a discrepancy with MC continuum modeling.
+  (b)~$\pdl$ in the $D$ mass signal region for off-resonance data \emph{with} the final
+  multi-class BDT selection.
+  (c)~$\mmiss$ distribution in the $D$ mass sideband for off-resonance data \emph{with} the final
+  multi-class BDT selection. We identify a discrepancy with MC continuum modeling.
+  (d)~$\pdl$ in the $D$ mass sideband for off-resonance data \emph{with} the final
+  multi-class BDT selection.}
+  \label{fig:CR-offres-fitvars}
+\end{figure}

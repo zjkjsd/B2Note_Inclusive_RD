@@ -26,7 +26,7 @@ from `note.tex` with no extra configuration.
 | `sections/` | One file per section, plus appendices |
 | `definitions.tex` | Packages, macros, the result-status macros and the to-do list |
 | `material.tex` | Inputs the appendices |
-| `figures/` | Figures, organised by section |
+| `figures/` | Figures, named `<SR|CR>_<region>_<channel>_<variable>[_MC][_<cut>][_<run>]` |
 | `docs/` | Reference B2Notes from other analyses, and the note outline |
 | `scripts/check_provenance.py` | Enforces the provenance convention |
 | `CHANGELOG.md` | Note version to analysis commit mapping |

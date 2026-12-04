@@ -43,7 +43,7 @@ the generic-$B\bar{B}$ tuning region (Eq.~\eqref{eq:bbbar-region}), and the
 combinatorial-enriched control region of Sec.~\ref{sec:validation}.
 A binary classifier would have required a separate training for each.
 
-\subsection{BDT Training configuration}
+\subsection{BDT training configuration}
 \label{sec:mva:training}
 
 Training uses \texttt{4\_LightGBM\_Multiclass\_Training.py} with gradient
@@ -68,7 +68,7 @@ We use Optuna for the hyper-parameter tuning.
 
 
 
-\subsection{BDT Input variables}
+\subsection{BDT input variables}
 \label{sec:mva:inputs}
 
 The training variables are defined in
@@ -80,14 +80,14 @@ combinations of the $D$ daughters), and $B$-level variables
 (\texttt{B0\_CMS\_cos\_angle\_0\_1}, \texttt{B0\_D\_l\_DisSig},
 $M_{\mathrm{bc}}^{\mathrm{ROE}}$ and $\Delta E^{\mathrm{ROE}}$).
 
-A number of variables were 
+A number of variables were
 removed from the BDT for the following reasons:
 \begin{itemize}
   \item \textbf{Correlation with the fit observables}:
         \texttt{thrustBm}, \texttt{KSFWV1}, \texttt{KSFWV2},
         \texttt{KSFWV11} and \texttt{KSFWV12} are excluded because they
         correlate with $\mmiss$ or $\pdl$.
-        
+
   \item \textbf{Data/MC mismodeling}: \texttt{R2}, \texttt{thrustOm},
         \texttt{cosTBz}, \texttt{KSFWV8}, \texttt{KSFWV14}--\texttt{KSFWV16}, \texttt{KSFWV18},
         \texttt{D\_vtxReChi2}, \texttt{B0\_vtxReChi2} and
@@ -103,7 +103,7 @@ removed from the BDT for the following reasons:
 \label{sec:mva:wp}
 
 The BDT selection is determined by maximizing the sum of the FOMs ($S_i/\sqrt{S_i+B_i}$) in the two-dimensional fitting variable plane, where $S_i$ and $B_i$ are the signal and non-signal-like background in bin $i$, respectively. We sum the FOM in each bin used
-in the PYHF fit. We note that bins that have no $B\to D\tau \nu$ signal do not contribute to the FOM. 
+in the PYHF fit. We note that bins that have no $B\to D\tau \nu$ signal do not contribute to the FOM.
 We use Run-2 MC samples to carry out this optimization to avoid overtraining.
 
 We require the signal probability to be greater than a threshold while the other three background probabilities are less than certain thresholds.
@@ -112,19 +112,18 @@ We fix three of the BDT probabilities and scan the remaining probability to maxi
 After all four probabilities selection thresholds have been chosen, we repeat the optimization procedure.
 
 A naive FOM optimization will give very loose constraints on some of the backgrounds. To maintain the final sensitivity for $R(D)$,
-we must reduce background systematics well below the 12\% level. This motivates tight BDT requirements on continuum and fake-D 
+we must reduce background systematics well below the 12\% level. This motivates tight BDT requirements on continuum and fake-D
 backgrounds, which are not perfectly modeled by the MC simulation. To find the optimal selection, we add an additional term
 to the standard $S^2/S+B$ contribution to include data/MC discrepancies in the $D$ mass sideband and continuum samples.
-We use the OPTUNA package to find the optimal BDT selection. Details of this optimization are given in an Appendix.
-The results of the FOM optimization are given below, see Eqn. \ref{eq:lgb-tight}. 
+We use the OPTUNA package to find the optimal BDT selection. Details of this optimization are given in Appendix~\ref{app:mva:wp}.
+The results of the FOM optimization are given below, see Eq.~\eqref{eq:lgb-tight}.
 
 The nominal signal selection is \texttt{lgb\_tight}:
 \begin{equation}
   \begin{aligned}
-    &\texttt{sig\_prob} > 0.52, \qquad
-     \texttt{fakeD\_prob} < 0.13, \qquad
-    &\texttt{continuum\_prob} < 0.11 
-%     \texttt{combinatorial\_prob} < 0.35 .
+    \texttt{sig\_prob} > 0.52, \qquad
+    \texttt{fakeD\_prob} < 0.13, \qquad
+    \texttt{continuum\_prob} < 0.11 .
   \end{aligned}
   \label{eq:lgb-tight}
 \end{equation}
@@ -136,7 +135,7 @@ and was chosen by inspection.
 generic-$B\bar{B}$ data/simulation comparisons of Sec.~\ref{sec:validation}
 are made.
 
-\subsection{BDT Validation}
+\subsection{BDT validation}
 \label{sec:mva:validation}
 
 The training and validation curves of the classifier, which show no sign of
@@ -179,7 +178,7 @@ The same is true for the other variables with the largest disagreement, namely
 (Appendix~\ref{app:mva:datamc}).
 The separation is not perfect.
 Among the variables used in training, the $D$ Dalitz variable
-\texttt{D\_daughterInvM\_0\_1} has some difference, which may be due to the contribution of fake-D backgrounds. 
+\texttt{D\_daughterInvM\_0\_1} has some difference, which may be due to the contribution of fake-D backgrounds.
 The effect of the remaining mismodeling on the BDT output is shown in
 Fig.~\ref{fig:mva-datamc-sigprob}.
 
@@ -194,21 +193,21 @@ Fig.~\ref{fig:mva-datamc-sigprob}.
 %   corrections : PID only
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/B0_CMS_cos_angle_0_1.png}\hfill
-  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/B0_cosTBTO.png}\\[2mm]
-  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/B0_roeMbc_my_mask.png}\hfill
-  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/B0_roeDeltae_my_mask.png}\\[2mm]
-  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/B0_R2.png}\hfill
-  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/B0_vtxReChi2.png}
+  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/CR_q2SB-DMsr_e_B0-CMS-cos-angle-0-1_noBDT_run1.png}\hfill
+  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/CR_q2SB-DMsr_e_B0-cosTBTO_noBDT_run1.png}\\[2mm]
+  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/CR_q2SB-DMsr_e_B0-roeMbc-my-mask_noBDT_run1.png}\hfill
+  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/CR_q2SB-DMsr_e_B0-roeDeltae-my-mask_noBDT_run1.png}\\[2mm]
+  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/CR_q2SB-DMsr_e_B0-R2_noBDT_run1.png}\hfill
+  \includegraphics[width=0.48\textwidth,height=0.3\textheight,keepaspectratio]{BDT_input_vars/CR_q2SB-DMsr_e_B0-vtxReChi2_noBDT_run1.png}
   \caption{Data/MC comparison of selected BDT input variables before any BDT
   requirement (Run~1, electron channel, offline selection,
   $q^{2} < 3~\mathrm{GeV}^{2}/c^{4}$, $D$-mass signal region).
   Top and middle rows: variables used in the BDT
   (\texttt{B0\_CMS\_cos\_angle\_0\_1}, \texttt{cosTBTO}, $M_{\mathrm{bc}}^{\mathrm{ROE}}$,
   $\Delta E^{\mathrm{ROE}}$).
-  Bottom row: 
+  Bottom row:
   The variables
-  \texttt{R2} and \texttt{B0\_vtxReChi2} are {\bf not included} in the BDT because of
+  \texttt{R2} and \texttt{B0\_vtxReChi2} are \textbf{not included} in the BDT because of
   mismodeling.
   Lower panels: show the normalized residuals.}
   \label{fig:mva-datamc-main}
