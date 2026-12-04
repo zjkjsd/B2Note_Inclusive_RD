@@ -33,7 +33,9 @@ a summary of the analysis repository's `docs/` (branch
 - New TBDs: Sec. 3 still refers to the deleted `tab:bcs-performance`; Sec. 8
   describes the old family-weight tuning, deprecated at `c2bb5c2`.
 - New App. C.3 (BDT working-point optimization, from `docs/PLAN_A_SR_BDT_CUT.md`)
-  and App. E (generic-BBbar regions, composition pies per region for e and mu,
+  and App. E (generic-BBbar regions, pre-tuning composition pies per region
+  for e and mu, redrawn at note size from the analysis CSV by the new
+  `scripts/plot_bbbar_composition.py`,
   reweighting model, tuning status; from `docs/PLAN_B_BBBAR_MODEL.md`,
   `docs/B2_COMPOSITION_REVIEW.md`).
 

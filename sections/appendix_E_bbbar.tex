@@ -66,9 +66,9 @@ Eq.~\eqref{eq:dmass-windows}.
 \label{app:bbbar:composition}
 
 Figure~\ref{fig:bbbar-composition} shows the comb + hadB background in the
-four regions, split by how the new model treats each $B$ decay.
+four regions before the tuning, split by how the new model treats each $B$ decay.
 For a comb event both $B$ decays are counted, the one that produced the $D$
-(top rows) and the one that produced the lepton (bottom rows); a hadB event
+and the one that produced the lepton; a hadB event
 has a single $B$ that produces both.
 The $B$ that produced the $D$ is more than $90\%$ hadronic in every region.
 The $B$ that produced the lepton is mostly hadronic in CC-comb and in the
@@ -91,38 +91,31 @@ They enter the transfer uncertainty from the tuning regions to the SR.
 
 % PROVENANCE
 %   status      : PRELIMINARY_RESULT
-%   produced-by : scripts/tools/plot_bbbar_composition_pies.py (shares in
-%                 csv_output/bbbar_composition_pie_shares.csv; distances in
+%   produced-by : shares from scripts/tools/plot_bbbar_composition_pies.py
+%                 (csv_output/bbbar_composition_pie_shares.csv; distances in
 %                 csv_output/bbbar_composition_distances.csv and
-%                 docs/B2_COMPOSITION_REVIEW.md, rerun of 2026-12-02)
-%   commit      : c2bb5c2 (figure first committed in e8dca96)
-%   sample      : generic MC16rd, Run 1 + Run 2, e (a) and mu (b)
+%                 docs/B2_COMPOSITION_REVIEW.md, rerun of 2026-12-02);
+%                 drawn for the note by scripts/plot_bbbar_composition.py of
+%                 this repository
+%   commit      : c2bb5c2
+%   sample      : generic MC16rd, Run 1 + Run 2, e and mu
 %   selection   : per region, Table tab:bbbar-regions; D-mass signal region
-%   corrections : PID; every B decay weighted by its nominal c, model
-%                 parameters at their start values
+%   corrections : PID; pre-tuning: every B decay weighted by its nominal c,
+%                 model parameters at their start values
 \begin{figure}[htbp]
   \centering
-  \begin{subfigure}[t]{0.7\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{CR_CCcomb-WCcomb-WCtight-SR_e_BBbarComposition_MC_run12.png}
-    \caption{}
-    \label{fig:bbbar-composition-e}
-  \end{subfigure}\\[2mm]
-  \begin{subfigure}[t]{0.7\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{CR_CCcomb-WCcomb-WCtight-SR_mu_BBbarComposition_MC_run12.png}
-    \caption{}
-    \label{fig:bbbar-composition-mu}
-  \end{subfigure}
-  \caption{Composition of the generic-$B\bar{B}$ background (comb + hadB)
-  by model treatment in the four regions of Table~\ref{tab:bbbar-regions},
-  for the (a)~electron and (b)~muon channels (generic MC, Run~1 + Run~2).
-  Top row of each panel: the $B$ that produced the $D$ (comb $D$ side and
-  hadB); bottom row: the $B$ that produced the lepton (comb lepton side).
-  The key below the pies lists the decays in each slice and the model
-  weight and parameters that act on them.
+  \includegraphics[width=\textwidth]{CR_CCcomb-WCcomb-WCtight-SR_emu_BBbarComposition_MC_preTuning_run12.pdf}
+  \caption{Pre-tuning composition of the generic-$B\bar{B}$ background
+  (comb + hadB) by model treatment in the four regions of
+  Table~\ref{tab:bbbar-regions}, for the electron (top two rows) and muon
+  (bottom two rows) channels (generic MC, Run~1 + Run~2).
+  For each channel, the first row shows the $B$ that produced the $D$ (comb
+  $D$ side and hadB) and the second row the $B$ that produced the lepton
+  (comb lepton side).
   Every $B$ decay is weighted by its nominal correction $c$ and the model
-  parameters are at their start values.}
+  parameters are at their start values, i.e.\ before the tuning.
+  The legend gives the model parameters acting on each slice
+  (Table~\ref{tab:bbbar-model}); percentages below $6\%$ are not printed.}
   \label{fig:bbbar-composition}
 \end{figure}
 
