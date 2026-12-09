@@ -11,27 +11,29 @@
 %   sample      : MC16rd generic MC, Run 1 + Run 2, e and mu
 %   selection   : per region, Table tab:bbbar-regions
 %   corrections : PID; every B decay weighted by its nominal c
-\section{Generic-$B\bar{B}$ Background Reweighting and Systematics}
+\section{Generic-$B\bar{B}$ Background Reweighting and Associated Systematics}
 \label{app:bbbar}
 
 This appendix summarizes the new generic-$B\bar{B}$ background model that
-is being developed in the analysis repository to replace the family-weight
+is being developed in the analysis repository to replace the initial family-weight
 tuning of Sec.~\ref{sec:bbbar}.
-It applies to the two generic-$B\bar{B}$ categories,
-\texttt{bkg\_combinatorial} (comb) and \texttt{bkg\_hadronicB\_secondaryL}
+The model applies to the two generic-$B\bar{B}$ background categories,
+combinatorial background (comb) and the background from a hadronic B with a secondary lepton 
 (hadB).
 The goal is to predict the comb + hadB background in the signal region from
-control regions with a physics-based correction of the generator, and to
-obtain an uncertainty that the signal-region fit can use.
+control regions with a physics-based correction of the MC generator, and to
+obtain the associated uncertainties that the signal-region fit can use.
 
 \subsection{Signal and control regions}
 \label{app:bbbar:regions}
 
 The regions are defined by the charge combination of the reconstructed $D$
-and lepton, correct charge (CC, as for signal) or wrong charge (WC, same
+and lepton, correct charge correlation (CC, as for signal) or wrong charge
+correlation
+(WC, same
 sign), and by the BDT selection (Table~\ref{tab:bbbar-regions}).
 The best-candidate selection is applied after the BDT selection in every
-region, and all regions use the $D$-mass signal region of
+region, and all regions use the $D$-mass signal region, which was defined in
 Eq.~\eqref{eq:dmass-windows}.
 
 % PROVENANCE
@@ -54,10 +56,10 @@ Eq.~\eqref{eq:dmass-windows}.
     \hline
     Region & Charge & BDT selection & Role \\
     \hline
-    SR       & CC & \texttt{lgb\_tight} & signal region; where the prediction is needed (MC only) \\
-    CC-comb  & CC & \texttt{lgb\_comb}  & tuning region \\
-    WC-comb  & WC & \texttt{lgb\_comb}  & tuning region: a different mix of the same physics \\
-    WC-tight & WC & \texttt{lgb\_tight} & validation only: checks that the tuned model extrapolates into the BDT region of the SR \\
+    SR       & CC & \texttt{lgb\_tight} & signal region with the nominal BDT selection; where the reweighted prediction is needed (MC only) \\
+    CC-comb  & CC & \texttt{lgb\_comb}  & tuning region in a BDT sideband (MC, data)\\
+    WC-comb  & WC & \texttt{lgb\_comb}  & tuning region: a different mix of the same physics (MC, data)\\
+    WC-tight & WC & \texttt{lgb\_tight} & {\it validation only}: checks that the tuned model extrapolates into the BDT region of the SR (MC, data) \\
     \hline
   \end{tabular}
 \end{table}
@@ -65,17 +67,17 @@ Eq.~\eqref{eq:dmass-windows}.
 \subsection{Composition of the generic-$B\bar{B}$ background}
 \label{app:bbbar:composition}
 
-Figure~\ref{fig:bbbar-composition} shows the comb + hadB background in the
-four regions before the tuning, split by how the new model treats each $B$ decay.
-For a comb event both $B$ decays are counted, the one that produced the $D$
+Figure~\ref{fig:bbbar-composition} shows the major  B decay categories of the comb + hadB background in the
+four regions before the tuning.
+For a comb event both $B$ decays are classified: the one that produced the $D$
 and the one that produced the lepton; a hadB event
 has a single $B$ that produces both.
 The $B$ that produced the $D$ is more than $90\%$ hadronic in every region.
 The $B$ that produced the lepton is mostly hadronic in CC-comb and in the
-SR, but about $75\%$ semileptonic in WC-comb, which is why the wrong-charge
+SR, but about $75\%$ semileptonic in the wrong charge WC-comb category, which is why the wrong-charge
 sample adds information to the tuning.
 The composition of WC-tight is close to that of WC-comb and not to that of
-the SR, so as a check of the SR it tests the extrapolation in the BDT
+the SR, so as a check of the SR it only tests the extrapolation in the BDT
 output rather than the SR composition itself.
 
 To quantify the similarity of two regions $X$ and $Y$ the composition
@@ -87,7 +89,8 @@ $D(\text{SR},\text{WC-tight}) = 19.7\%$.
 After the corrections of the full model, which follow most of these
 differences, the remaining distances are $1.7\%$, $6.1\%$ and $8.2\%$,
 respectively.
-They enter the transfer uncertainty from the tuning regions to the SR.
+We will associate a systematic uncertainty due to the difference in physics contributions to the signal region 
+ and the control regions.
 
 % PROVENANCE
 %   status      : PRELIMINARY_RESULT
@@ -115,17 +118,17 @@ They enter the transfer uncertainty from the tuning regions to the SR.
   Every $B$ decay is weighted by its nominal correction $c$ and the model
   parameters are at their start values, i.e.\ before the tuning.
   The legend gives the model parameters acting on each slice
-  (Table~\ref{tab:bbbar-model}); percentages below $6\%$ are not printed.}
+  (Table~\ref{tab:bbbar-model}); percentages below $6\%$ are not shown.}
   \label{fig:bbbar-composition}
 \end{figure}
 
-\subsection{Reweighting model}
+\subsection{Details of the reweighting model}
 \label{app:bbbar:model}
 
-The model turns the generator truth of each comb or hadB event into a
-weight with a small number of parameters, each attached to one step of the
-decay chain, so that the factors multiply and the same rule can be applied
-in every region.
+The model reweights  each comb or hadB event
+using the MC truth information. 
+The weights are determined by the
+decay chain, so that the factors multiply.
 
 \begin{itemize}
   \item Every exclusive line of the generator decay table is compared with
@@ -134,10 +137,10 @@ in every region.
         uncertainty $\sigma_{c}$ ($c = 1 \pm 1$ for lines without a
         measurement).
         The $c$ are applied as nominal event weights in all regions.
-        Their uncertainties are not free parameters: toys of all $c$ are
+        Their uncertainties are not free parameters: toy MCs of all $c$ factors are
         propagated through the tuning into the SR prediction and enter the
         SR fit as a few eigenvector nuisance parameters.
-  \item The parameters of Table~\ref{tab:bbbar-model} act on the classes of
+  \item The parameters listed in Table~\ref{tab:bbbar-model} are used for all 
         decays without a direct measurement.
 \end{itemize}
 
@@ -151,8 +154,7 @@ in every region.
 %   corrections : n/a
 \begin{table}[htbp]
   \centering
-  \caption{Parameters of the generic-$B\bar{B}$ reweighting model and their
-  priors.}
+  \caption{Parameters of the generic-$B\bar{B}$ reweighting model and their constraints.}
   \label{tab:bbbar-model}
   \small
   \begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth}}
@@ -160,14 +162,14 @@ in every region.
     Parameter & Acts on & Prior \\
     \hline
     $N_{1}$ & unmeasured hadronic $B$ decays with one charm quark ($b \to c$) & free \\
-    $N_{2}$ & unmeasured hadronic $B$ decays with a $c\bar{c}$ pair ($b \to c\bar{c}s(d)$) & $0.93 \pm 0.13$ \\
-    $\varepsilon$ & isospin split of the PYTHIA single-charm decays & $0.2 \pm 0.2$ \\
+    $N_{2}$ & unmeasured hadronic $B$ decays with a $c\bar{c}$ pair ($b \to c\bar{c}s(d)$), constrained by inclusive measurements & $0.93 \pm 0.13$ \\
+    $a$ & multiplicity slope of all PYTHIA decays, $\exp(a\,n)$ where $n$ is the number of daughters & free \\
+    $r_{\mathrm{SL}}$ & semileptonic $D$, $D^{*}$, $D_{1}$, $D_{2}^{*}$ $\ell\nu$ (and their $\tau\nu$ modes) & $1.00 \pm 0.05$ \\
+    $\varepsilon$ &  correction to hadronic $B\to D^+$ yield from the missing $D^{**}$ decays in PYTHIA single-charm generation & $0.2 \pm 0.2$ \\
     $\theta$ & direct-$D^{\pm}$ share of the $D^{(*)}\bar{D}^{(*)}K^{*}$ family (rate conserving) & $-0.35 \pm 0.35$ \\
-    $r_{s}$ & $D_{s}$ class of the double-charm decays & $1.00 \pm 0.25$ \\
-    $a$ & multiplicity slope of all PYTHIA decays, $\exp(a\,n)$ & free \\
-    $r_{\mathrm{SL}}$ & $D$, $D^{*}$, $D_{1}$, $D_{2}^{*}$ $\ell\nu$ (and their $\tau\nu$ modes) & $1.00 \pm 0.05$ \\
+    $r_{s}$ & $D_{s}$ class of the double-charm decays, constrained by inclusive measurements & $1.00 \pm 0.25$ \\
     $r_{\mathrm{broad+gap}}$ & broad $D^{**}\ell\nu$ and the gap modes & lognormal, $\sigma_{\ln} = 0.62$ \\
-    gap nuisances & $D/D^{*}$ and $\eta/\pi\pi$ splits, non-resonant $D^{(*)}\pi\ell\nu$, gap shape & $\pm 50\%$ splits; non-resonant fraction in $[0,1]$; shape $0 \pm 1$ \\
+    gap nuisances & $D/D^{*}$ and $\eta/\pi\pi$ fractions for broad $D^{**}$ states, non-resonant $D^{(*)}\pi\ell\nu$, gap shape & $\pm 50\%$ splits; non-resonant fraction in $[0,1]$; shape $0 \pm 1$ \\
     \hline
   \end{tabular}
 \end{table}
@@ -175,15 +177,15 @@ in every region.
 \subsection{Tuning and status}
 \label{app:bbbar:status}
 
-The model parameters are determined in a single binned likelihood fit
-(iminuit) to data in CC-comb and WC-comb, joint for the electron and muon
+The $ B\bar{B}$ background model parameters are determined in a single binned likelihood fit
+(iminuit) to data in CC-comb and WC-comb. We do a simultaneous fit for the electron and muon
 channels, in $\mmiss$ and $\pdl$, with the physics parameters shared and
 per-channel normalization nuisance parameters for the fake-$D$, continuum
 and fake-track backgrounds.
 The MC statistical uncertainty is treated with the Beeston--Barlow-lite
 method.
-The fit is first checked for closure on its own Asimov data set.
-WC-tight is not used in the tuning; it validates the result.
+The fit is first checked for consistency on its own Asimov data set.
+WC-tight is not used in the tuning; it is only used for validation of the result.
 
 \InProgress{the new tuning is implemented (\texttt{scripts/5\_BBbkg\_tuning.py})
 and its first run on data is being reviewed; the tuned parameters, their

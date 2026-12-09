@@ -106,7 +106,7 @@ Figures~\ref{fig:mva-datamc-used-cs} and~\ref{fig:mva-datamc-used-db} show
 the remaining 13 variables used in training, and
 Fig.~\ref{fig:mva-datamc-dropped} shows the remaining 9 variables dropped
 because of mismodeling.
-Most of the dropped variables, in particular \texttt{thrustOm},
+Most of the omitted variables, in particular \texttt{thrustOm},
 \texttt{KSFWV14}, \texttt{KSFWV16} and \texttt{D\_vtxReChi2}, have residuals
 that change sign across the distribution, which indicates a mismodeled shape.
 For the vertex-fit quality variables \texttt{D\_vtxReChi2} and
@@ -279,15 +279,9 @@ chosen as follows.
   \end{tabular}
 \end{table}
 
-Compared with the previous selection, the nominal one keeps about $22\%$
-more signal at a slightly smaller $\sigma_{S}/S$ (Table~\ref{tab:mva-wp}).
-A statistics-only optimization would choose a much looser point
-(\texttt{sig\_prob>0.38}, \texttt{fakeD\_prob<0.17},
-\texttt{continuum\_prob<0.57}); the control-region terms move the optimum
-to tighter fake-$D$ and continuum requirements.
-At the nominal working point the control regions give
-$R = 1.000 \pm 0.004$, $\delta = 6.8\%$ ($D$-mass sidebands) and
-$R = 1.07 \pm 0.03$, $\delta = 6.8\%$ (off-resonance).
+We find the optimum selection is the following:
+\texttt{sig\_prob>0.56}, \texttt{fakeD\_prob<0.13}, \texttt{continuum\_prob<0.11}, \texttt{combinatorial\_prob<0.89}.
+
 
 \AnalysisTBD{the data/MC ratio in the control regions depends on the BDT
 outputs (for example from 0.99 to 1.19 across \texttt{continuum\_prob} in

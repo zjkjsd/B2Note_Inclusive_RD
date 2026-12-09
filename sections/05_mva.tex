@@ -14,7 +14,7 @@
 A four-class LightGBM classifier separates correctly reconstructed signal-like
 candidates from the three dominant background topologies.
 Its four output probabilities, \texttt{sig\_prob}, \texttt{fakeD\_prob},
-\texttt{continuum\_prob} and \texttt{combinatorial\_prob}, define both the
+\texttt{continuum\_prob} and \texttt{combinatorial\_prob}, are used to define both the
 final event selection and several of the control regions of
 Sec.~\ref{sec:validation}.
 
@@ -104,15 +104,15 @@ removed from the BDT for the following reasons:
 
 The BDT selection is determined by maximizing the sum of the FOMs ($S_i/\sqrt{S_i+B_i}$) in the two-dimensional fitting variable plane, where $S_i$ and $B_i$ are the signal and non-signal-like background in bin $i$, respectively. We sum the FOM in each bin used
 in the PYHF fit. We note that bins that have no $B\to D\tau \nu$ signal do not contribute to the FOM.
-We use Run-2 MC samples to carry out this optimization to avoid overtraining.
+We use Run 2 MC samples to carry out this optimization to avoid overtraining.
 
 We require the signal probability to be greater than a threshold while the other three background probabilities are less than certain thresholds.
 In the optimization procedure, we begin with signal probability greater than zero and the three background probabilities less than one.
 We fix three of the BDT probabilities and scan the remaining probability to maximize the FOM. The procedure is iterated for each of the probabilities.
 After all four probabilities selection thresholds have been chosen, we repeat the optimization procedure.
 
-A naive FOM optimization will give very loose constraints on some of the backgrounds. To maintain the final sensitivity for $R(D)$,
-we must reduce background systematics well below the 12\% level. This motivates tight BDT requirements on continuum and fake-D
+A naive FOM optimization will give very loose constraints on some of the backgrounds. {\it To maintain the final sensitivity for $R(D)$,
+we must reduce background systematics well below the 12\% level.} This motivates tight BDT requirements on continuum and fake-D
 backgrounds, which are not perfectly modeled by the MC simulation. To find the optimal selection, we add an additional term
 to the standard $S^2/S+B$ contribution to include data/MC discrepancies in the $D$ mass sideband and continuum samples.
 We use the OPTUNA package to find the optimal BDT selection. Details of this optimization are given in Appendix~\ref{app:mva:wp}.
