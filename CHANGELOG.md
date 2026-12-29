@@ -18,7 +18,8 @@ commit `2dcb357`, tuning tag
 - App. E: final parameter list, tuning procedure, fitted variables before and
   after the tuning (D-mass signal region and sidebands), deviances, WC-tight
   validation, known limitations and the 4.8% transfer uncertainty. The
-  composition subsection still uses the previous `lgb_comb` regions (marked).
+  composition figure and its numbers use the new tuning regions (analysis
+  commits `772015d`, `d2f056b`).
 - The 32 plots are redrawn at note size from the committed bin contents by the
   new `scripts/plot_bbbar_tuning.py`.
 - Passages in other sections that described the family-weight tuning corrected
