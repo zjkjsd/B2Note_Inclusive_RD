@@ -21,8 +21,11 @@ commit `2dcb357`, tuning tag
   composition subsection still uses the previous `lgb_comb` regions (marked).
 - The 32 plots are redrawn at note size from the committed bin contents by the
   new `scripts/plot_bbbar_tuning.py`.
-- New TBD in Sec. 8 lists the passages in other sections that still describe
-  the family-weight tuning; those passages are unchanged.
+- Passages in other sections that described the family-weight tuning corrected
+  to the new model, facts only: run dependence (Sec. 2), wrong-charge row of
+  `tab:control-regions` (Sec. 7), generic-BBbar row and TBD (Sec. 9),
+  propagation of the uncertainties (Sec. 10), measured modes and
+  branching-fraction corrections (App. B; the first D_s0*(2317) ratio is 0.143).
 - Formatting after the Overleaf revision of 2026-12-09 (`597d9fb`), prose
   unchanged: `\emph` for `{\it}`, one-line heading in Sec. 4, spacing and blank
   lines, figure path in Sec. 1; "Table xx" in Sec. 10 now an `\AnalysisTBD`.

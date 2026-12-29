@@ -250,7 +250,7 @@ Table~\ref{tab:fit-parameters} lists the PYHF modifiers or ``fitting parameters'
     $D^{**}\tau\nu$ & \texttt{normsys} $\pm 30\%$ &  \\
     \texttt{bkg\_fakeD} & free &  simultaneously fitted by the D mass signal and the D mass sideband channels \\
     \texttt{bkg\_continuum} & \texttt{normsys} $+15\%/-0\%$ & see Sec.~\ref{sec:syst:continuum} \\
-    Generic-$B\bar{B}$ families & fixed & \texttt{normsys}, width from the reweighting covariance \\
+    Generic-$B\bar{B}$ background & fixed & nuisance parameters from the tuning covariance (Sec.~\ref{sec:syst:bbbar}) \\
     All samples & \texttt{staterror}, one shared parameter per channel & see below \\
     \hline
   \end{tabular}
@@ -288,8 +288,8 @@ parameterized by a nuisance parameter with its own Gaussian constraint and an
 interpolated response, so the $[-5,5]$ range does not apply to it in the same
 way.
 
-\AnalysisTBD{the generic-$B\bar{B}$ families should move from
-fixed to \texttt{normsys} (above)}
+\AnalysisTBD{the generic-$B\bar{B}$ background should move from
+fixed to the nuisance parameters of Sec.~\ref{sec:syst:bbbar} (above)}
 
 \paragraph{MC statistical uncertainty.}
 All samples in a channel share a single \texttt{staterror} modifier name,
