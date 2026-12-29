@@ -24,7 +24,9 @@ commit `2dcb357`, tuning tag
 - Passages in other sections that described the family-weight tuning corrected
   to the new model, facts only: run dependence (Sec. 2), wrong-charge row of
   `tab:control-regions` (Sec. 7), generic-BBbar row and TBD (Sec. 9),
-  propagation of the uncertainties (Sec. 10), measured modes and
+  propagation of the uncertainties (Sec. 10),
+  cross-references and tuning-region wording (Secs. 4.3, 5.1, 5.4), run
+  dependence and scope of the corrections (Sec. 6), measured modes and
   branching-fraction corrections (App. B; the first D_s0*(2317) ratio is 0.143).
 - Formatting after the Overleaf revision of 2026-12-09 (`597d9fb`), prose
   unchanged: `\emph` for `{\it}`, one-line heading in Sec. 4, spacing and blank
