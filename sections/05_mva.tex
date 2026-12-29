@@ -38,7 +38,7 @@ The four training classes are assigned in
 and correspond to the truth categories of Sec.~\ref{sec:truth}.
 Using four classes rather than a single signal-versus-background
 discriminant allows one classifier to serve three purposes: the signal
-selection of Eq.~\eqref{eq:lgb-tight}, the fake-$D$ suppression that defines
+selection of Eq.~\eqref{eq:lgb-tight}, the selection that defines
 the generic-$B\bar{B}$ tuning region (Eq.~\eqref{eq:bbbar-region}), and the
 combinatorial-enriched control region of Sec.~\ref{sec:validation}.
 A binary classifier would have required a separate training for each.
@@ -111,7 +111,7 @@ In the optimization procedure, we begin with signal probability greater than zer
 We fix three of the BDT probabilities and scan the remaining probability to maximize the FOM. The procedure is iterated for each of the probabilities.
 After all four probabilities selection thresholds have been chosen, we repeat the optimization procedure.
 
-A naive FOM optimization will give very loose constraints on some of the backgrounds. {\it To maintain the final sensitivity for $R(D)$,
+A naive FOM optimization will give very loose constraints on some of the backgrounds. \emph{To maintain the final sensitivity for $R(D)$,
 we must reduce background systematics well below the 12\% level.} This motivates tight BDT requirements on continuum and fake-D
 backgrounds, which are not perfectly modeled by the MC simulation. To find the optimal selection, we add an additional term
 to the standard $S^2/S+B$ contribution to include data/MC discrepancies in the $D$ mass sideband and continuum samples.
@@ -131,9 +131,10 @@ The nominal signal selection is \texttt{lgb\_tight}:
 Two further BDT selections exist, which are not used for the nominal signal selection.
 \texttt{lgb\_loose} is used for preliminary studies and as a pre-skimming requirement,
 and was chosen by inspection.
-\texttt{lgb\_comb} defines the combinatorial-enriched region, in which the
-generic-$B\bar{B}$ data/simulation comparisons of Sec.~\ref{sec:validation}
-are made.
+\texttt{lgb\_comb} defines the combinatorial-enriched region of
+Sec.~\ref{sec:validation}. The generic-$B\bar{B}$ data/simulation comparisons of
+Sec.~\ref{sec:bbbar:datamc} are made in the tuning regions of
+Eq.~\eqref{eq:bbbar-region}.
 
 \subsection{BDT validation}
 \label{sec:mva:validation}

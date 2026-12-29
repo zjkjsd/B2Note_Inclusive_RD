@@ -2,8 +2,8 @@
 """Note-sized pie charts of the generic-BBbar background composition.
 
 Redraws, for the B2Note, the shares that the analysis repository writes to
-csv_output/bbbar_composition_pie_shares.csv
-(scripts/tools/plot_bbbar_composition_pies.py of zjkjsd/inclusive_R_D).
+csv_output/bbbar_composition_pie_shares_b7.csv
+(scripts/tools/export_bbbar_composition.py of zjkjsd/inclusive_R_D).
 The shares are pre-tuning: every B decay carries its nominal decay-table
 correction c and the model parameters are at their start values.
 
@@ -27,8 +27,8 @@ from matplotlib.patches import Patch  # noqa: E402
 OUT = (pathlib.Path(__file__).resolve().parent.parent / "figures"
        / "CR_CCcomb-WCcomb-WCtight-SR_emu_BBbarComposition_MC_preTuning_run12.pdf")
 
-REGIONS = [("CC-comb", "CC, lgb_comb"),
-           ("WC-comb", "WC, lgb_comb"),
+REGIONS = [("CC-comb", "CC, tuning region"),
+           ("WC-comb", "WC, tuning region"),
            ("WC-tight", "WC, lgb_tight"),
            ("SR", "CC, lgb_tight")]
 ROWS = [("e", "D", "$e$ channel\n$B$ of the $D$"),

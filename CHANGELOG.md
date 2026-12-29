@@ -7,6 +7,37 @@ into this one.
 
 ## Version 0.5 (draft) — unreleased
 
+Generic-BBbar model results (analysis branch `claude/tender-meitner-g5nvri`,
+commit `2dcb357`, tuning tag
+`kinematic-3d_CC+WC_run1+run2_nominal_b7_pid2_trim_fdtilt_mx`):
+- Sec. 8 rewritten for the new model: decay types, tuning regions (the
+  definition of Eq. `bbbar-region` changed), the 22 fitted parameters, M^2_miss
+  and p_D + p_ell before and after the tuning in CC-comb and WC-comb (e and mu,
+  Run 1 + Run 2), p-values and status. It replaces the family-weight table and
+  the two `CR_BDTsb_e_mm2_{pre,post}Tuning_run1.png` plots, now removed.
+- App. E: final parameter list, tuning procedure, fitted variables before and
+  after the tuning (D-mass signal region and sidebands), deviances, WC-tight
+  validation, known limitations and the 4.8% transfer uncertainty. The
+  composition figure and its numbers use the new tuning regions (analysis
+  commits `772015d`, `d2f056b`).
+- The 32 plots are redrawn at note size from the committed bin contents by the
+  new `scripts/plot_bbbar_tuning.py`.
+- Passages in other sections that described the family-weight tuning corrected
+  to the new model, facts only: run dependence (Sec. 2), wrong-charge row of
+  `tab:control-regions` (Sec. 7), generic-BBbar row and TBD (Sec. 9),
+  propagation of the uncertainties (Sec. 10),
+  cross-references and tuning-region wording (Secs. 4.3, 5.1, 5.4), run
+  dependence and scope of the corrections (Sec. 6), measured modes and
+  branching-fraction corrections (App. B; the first D_s0*(2317) ratio is 0.143),
+  number of decay modes (Sec. 11).
+- Vague words in the new text of Secs. 8 and 10 and Apps. B and E replaced by
+  numbers from the committed analysis files.
+- Formatting after the Overleaf revision of 2026-12-09 (`597d9fb`), prose
+  unchanged: `\emph` for `{\it}`, one-line heading in Sec. 4, spacing and blank
+  lines, figure path in Sec. 1; "Table xx" in Sec. 10 now an `\AnalysisTBD`.
+  The bold "TBD (revised this sentence)" sentence of Sec. 8 described the
+  n-body grouping, which no longer exists, and was dropped with it.
+
 Format tidy-up after the Overleaf revision of 2026-11-19 (prose unchanged), and
 a summary of the analysis repository's `docs/` (branch
 `claude/eager-edison-v1cqhi`, commit `c2bb5c2`) in the appendices:

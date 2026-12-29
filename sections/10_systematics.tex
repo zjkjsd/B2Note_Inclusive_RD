@@ -11,15 +11,17 @@ Table~\ref{tab:sensitivity-breakdown}.
 
 \subsection{Generic-$B\bar{B}$ composition}
 \label{sec:syst:bbbar}
-The treatment is to propagate the covariance of the tuned family weights
-(Sec.~\ref{sec:bbbar}) into the fit as \texttt{normsys} constraints on the
-generic-$B\bar{B}$ normalizations, replacing the fixed normalizations
+The treatment is to propagate the covariance of the tuned model parameters
+(Sec.~\ref{sec:bbbar}) and the uncertainties of the branching-fraction corrections
+into the fit as constraints on the
+generic-$B\bar{B}$ templates, replacing the fixed normalizations
 of the current workspace (Sec.~\ref{sec:fit:modifiers}).
-Because the family weights are strongly correlated, assigning one independent
-constrained parameter per family would discard that correlation.
+Because the fitted parameters are strongly correlated (up to $-0.81$, between
+$N_{1}$ and $N_{2}$), assigning one independent
+constrained parameter to each of them would discard that correlation.
 The intended construction is instead to diagonalize the covariance matrix and
 use its eigenvectors as a small set of uncorrelated nuisance parameters, each
-varying all five family weights coherently by
+varying all the parameters coherently by
 $\sqrt{\lambda_{i}}\, \hat{v}_{i}$.
 
 
@@ -66,13 +68,7 @@ Fig.~\ref{fig:MC-ellmodes-pDL}.
 %   corrections : n/a
 
 The current generic Belle II MC uses $B\to D^{(*)}\eta\ell\nu$ rather than $D^{(*)}\pi\pi\ell\nu$ as the model
-for the gap modes. The semileptonic working group recommends 
+for the gap modes. The semileptonic working group recommends
 modeling of the gap modes as broad $D^{**} \ell \nu$ components, following
-BELLE2-NOTE-PH-2025-031. The recommended weighting factors for semileptonic decays
-are given in Table xx below.
-
-
-
-
-
-
+BELLE2-NOTE-PH-2025-031. \AnalysisTBD{The recommended weighting factors for semileptonic decays
+are given in Table xx below.}
