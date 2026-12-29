@@ -86,8 +86,9 @@ def main(folder):
                         b = v3[(v3.model == model) & (v3.term == term)].sort_values("i0")
                         # bins with no data and no MC are absent from the CSV
                         step = b.hi0.values[0] - b.lo0.values[0]
+                        origin = b.lo0.values[0] - step * b.i0.values[0]
                         b = b.set_index("i0").reindex(range(b.i0.max() + 1))
-                        edges = b.lo0.iloc[0] + step * np.arange(len(b) + 1)
+                        edges = origin + step * np.arange(len(b) + 1)
                         assert np.allclose(b.lo0.dropna(), edges[:-1][b.lo0.notna()])
                         b = b.fillna({"data": 0, "pred_before": 0, "pred_after": 0})
                         draw(edges, b.data.values, b.pred_before.values,
