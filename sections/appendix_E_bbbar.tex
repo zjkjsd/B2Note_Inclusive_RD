@@ -1,24 +1,23 @@
 % PROVENANCE (section-level)
-%   status      : ANALYSIS_DECISION unless marked otherwise (the model and
-%                 the regions are agreed; the new tuning is implemented and
-%                 its first run is not yet reviewed)
-%   produced-by : docs/PLAN_B_BBBAR_MODEL.md (regions, model parameters),
-%                 docs/B2_COMPOSITION_REVIEW.md (composition, distances),
-%                 docs/B1_MODEL_CODE_REVIEW.md (model code M1-M6),
-%                 scripts/tools/bbbar_model.py, scripts/5_BBbkg_tuning.py
-%   commit      : c2bb5c2 (branch claude/eager-edison-v1cqhi; newer than the
-%                 ad2f2ec pinned in the main text)
-%   sample      : MC16rd generic MC, Run 1 + Run 2, e and mu
+%   status      : PRELIMINARY_RESULT (model and tuning final on the present
+%                 ntuples; to be repeated on the reprocessed ntuples)
+%   produced-by : docs/BBBAR_MODEL.md, docs/BBBAR_FIT.md and docs/details/
+%                 (model, fit, checks); scripts/tools/bbbar_model.py,
+%                 scripts/5_BBbkg_tuning.py; results
+%                 BBbkg_weights/bbbar_tuning_<TAG>.json with <TAG> =
+%                 kinematic-3d_CC+WC_run1+run2_nominal_b7_pid2_trim_fdtilt_mx
+%   commit      : 2dcb357 (branch claude/tender-meitner-g5nvri), except the
+%                 composition subsection (c2bb5c2, see its own block)
+%   sample      : MC16rd + Proc16/Prompt16, Run 1 + Run 2, e and mu
 %   selection   : per region, Table tab:bbbar-regions
 %   corrections : PID; every B decay weighted by its nominal c
 \section{Generic-$B\bar{B}$ Background Reweighting and Associated Systematics}
 \label{app:bbbar}
 
-This appendix summarizes the new generic-$B\bar{B}$ background model that
-is being developed in the analysis repository to replace the initial family-weight
-tuning of Sec.~\ref{sec:bbbar}.
+This appendix gives the details of the generic-$B\bar{B}$ background model
+and its tuning, which are summarized in Sec.~\ref{sec:bbbar}.
 The model applies to the two generic-$B\bar{B}$ background categories,
-combinatorial background (comb) and the background from a hadronic B with a secondary lepton 
+combinatorial background (comb) and the background from a hadronic $B$ with a secondary lepton
 (hadB).
 The goal is to predict the comb + hadB background in the signal region from
 control regions with a physics-based correction of the MC generator, and to
@@ -29,27 +28,24 @@ obtain the associated uncertainties that the signal-region fit can use.
 
 The regions are defined by the charge combination of the reconstructed $D$
 and lepton, correct charge correlation (CC, as for signal) or wrong charge
-correlation
-(WC, same
-sign), and by the BDT selection (Table~\ref{tab:bbbar-regions}).
+correlation (WC, same sign), and by the BDT selection (Table~\ref{tab:bbbar-regions}).
 The best-candidate selection is applied after the BDT selection in every
 region, and all regions use the $D$-mass signal region, which was defined in
 Eq.~\eqref{eq:dmass-windows}.
 
 % PROVENANCE
 %   status      : ANALYSIS_DECISION
-%   produced-by : docs/PLAN_B_BBBAR_MODEL.md, section 2; utilities.py
-%                 (lgb_tight, lgb_comb)
-%   commit      : c2bb5c2
+%   produced-by : docs/details/BBBAR_MODEL.md, sections 2.2 and 2.3;
+%                 scripts/tools/bbbar_settings.json (comb_cut);
+%                 utilities.py (lgb_tight)
+%   commit      : 2dcb357
 %   sample      : n/a (definitions)
 %   selection   : as listed
 %   corrections : n/a
 \begin{table}[htbp]
   \centering
   \caption{Signal region and generic-$B\bar{B}$ control regions.
-  \texttt{lgb\_tight} is the nominal selection of Eq.~\eqref{eq:lgb-tight}
-  and \texttt{lgb\_comb} the combinatorial-enriched selection of
-  Appendix~\ref{app:selections:cuts}.}
+  \texttt{lgb\_tight} is the nominal selection of Eq.~\eqref{eq:lgb-tight}.}
   \label{tab:bbbar-regions}
   \small
   \begin{tabular}{l l l p{0.42\textwidth}}
@@ -57,9 +53,9 @@ Eq.~\eqref{eq:dmass-windows}.
     Region & Charge & BDT selection & Role \\
     \hline
     SR       & CC & \texttt{lgb\_tight} & signal region with the nominal BDT selection; where the reweighted prediction is needed (MC only) \\
-    CC-comb  & CC & \texttt{lgb\_comb}  & tuning region in a BDT sideband (MC, data)\\
-    WC-comb  & WC & \texttt{lgb\_comb}  & tuning region: a different mix of the same physics (MC, data)\\
-    WC-tight & WC & \texttt{lgb\_tight} & {\it validation only}: checks that the tuned model extrapolates into the BDT region of the SR (MC, data) \\
+    CC-comb  & CC & Eq.~\eqref{eq:bbbar-region} & tuning region in a BDT sideband (MC, data) \\
+    WC-comb  & WC & Eq.~\eqref{eq:bbbar-region} & tuning region: a different mix of the same physics (MC, data) \\
+    WC-tight & WC & \texttt{lgb\_tight} & \emph{validation only}: checks that the tuned model extrapolates into the BDT region of the SR (MC, data) \\
     \hline
   \end{tabular}
 \end{table}
@@ -67,7 +63,7 @@ Eq.~\eqref{eq:dmass-windows}.
 \subsection{Composition of the generic-$B\bar{B}$ background}
 \label{app:bbbar:composition}
 
-Figure~\ref{fig:bbbar-composition} shows the major  B decay categories of the comb + hadB background in the
+Figure~\ref{fig:bbbar-composition} shows the major $B$ decay categories of the comb + hadB background in the
 four regions before the tuning.
 For a comb event both $B$ decays are classified: the one that produced the $D$
 and the one that produced the lepton; a hadB event
@@ -89,8 +85,14 @@ $D(\text{SR},\text{WC-tight}) = 19.7\%$.
 After the corrections of the full model, which follow most of these
 differences, the remaining distances are $1.7\%$, $6.1\%$ and $8.2\%$,
 respectively.
-We will associate a systematic uncertainty due to the difference in physics contributions to the signal region 
- and the control regions.
+We will associate a systematic uncertainty due to the difference in physics contributions to the signal region
+and the control regions.
+
+\InProgress{the composition in this subsection and in
+Fig.~\ref{fig:bbbar-composition} was obtained with the previous definition of
+CC-comb and WC-comb (\texttt{lgb\_comb},
+Appendix~\ref{app:selections:cuts}); it will be updated to the selection of
+Eq.~\eqref{eq:bbbar-region}}
 
 % PROVENANCE
 %   status      : PRELIMINARY_RESULT
@@ -102,7 +104,8 @@ We will associate a systematic uncertainty due to the difference in physics cont
 %                 this repository
 %   commit      : c2bb5c2
 %   sample      : generic MC16rd, Run 1 + Run 2, e and mu
-%   selection   : per region, Table tab:bbbar-regions; D-mass signal region
+%   selection   : lgb_comb (CC-comb, WC-comb) and lgb_tight (SR, WC-tight);
+%                 D-mass signal region
 %   corrections : PID; pre-tuning: every B decay weighted by its nominal c,
 %                 model parameters at their start values
 \begin{figure}[htbp]
@@ -125,8 +128,8 @@ We will associate a systematic uncertainty due to the difference in physics cont
 \subsection{Details of the reweighting model}
 \label{app:bbbar:model}
 
-The model reweights  each comb or hadB event
-using the MC truth information. 
+The model reweights each comb or hadB event
+using the MC truth information.
 The weights are determined by the
 decay chain, so that the factors multiply.
 
@@ -140,21 +143,41 @@ decay chain, so that the factors multiply.
         Their uncertainties are not free parameters: toy MCs of all $c$ factors are
         propagated through the tuning into the SR prediction and enter the
         SR fit as a few eigenvector nuisance parameters.
-  \item The parameters listed in Table~\ref{tab:bbbar-model} are used for all 
+  \item The parameters listed in Table~\ref{tab:bbbar-model} are used for all
         decays without a direct measurement.
 \end{itemize}
 
+In the control regions, the weights are also applied to the $B$ decays in the other
+$B\bar{B}$ components, for example the $B$ that supplied the $D$ in fake-lepton events.
+
+PYTHIA generates too many slow $D$ mesons.
+Its decays therefore receive a factor
+\begin{equation}
+  w(p^{*}_{D}) \propto (p^{*}_{D})^{\kappa}\, \exp(-\beta\, m_{X}^{2}) ,
+  \qquad
+  m_{X}^{2} = m_{B}^{2} + m_{D}^{2} - 2\, m_{B} E_{D}^{*} ,
+  \label{eq:bbbar-pd}
+\end{equation}
+where $p^{*}_{D} = |\vec{p}^{\,*}_{D}|$ and $m_{X}$ is the mass of the system recoiling
+against the $D$ for a $B$ at rest in the center-of-mass frame.
+The factor and the multiplicity slope $a$ are normalized such that they change the
+shapes but not the rates.
+
 % PROVENANCE
 %   status      : ANALYSIS_DECISION
-%   produced-by : docs/PLAN_B_BBBAR_MODEL.md, section 4 (parameter table);
-%                 scripts/tools/bbbar_model.py (ModelWeights)
-%   commit      : c2bb5c2
+%   produced-by : docs/details/BBBAR_MODEL.md, "Parameters at a glance" and
+%                 section 6; docs/details/BBBAR_FIT.md, section 2.8 (fixed
+%                 parameters); scripts/tools/bbbar_model.py (ModelWeights)
+%   commit      : 2dcb357
 %   sample      : n/a (model definition)
 %   selection   : n/a
 %   corrections : n/a
 \begin{table}[htbp]
   \centering
-  \caption{Parameters of the generic-$B\bar{B}$ reweighting model and their constraints.}
+  \caption{Parameters of the generic-$B\bar{B}$ reweighting model and their constraints.
+  The parameters in the lower part are fixed at the center of their constraint,
+  because the data do not constrain them or agree with it, and the signal-region yield
+  hardly depends on them.}
   \label{tab:bbbar-model}
   \small
   \begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth}}
@@ -162,37 +185,382 @@ decay chain, so that the factors multiply.
     Parameter & Acts on & Prior \\
     \hline
     $N_{1}$ & unmeasured hadronic $B$ decays with one charm quark ($b \to c$) & free \\
-    $N_{2}$ & unmeasured hadronic $B$ decays with a $c\bar{c}$ pair ($b \to c\bar{c}s(d)$), constrained by inclusive measurements & $0.93 \pm 0.13$ \\
+    $N_{2}$ & unmeasured hadronic $B$ decays with a $c\bar{c}$ pair ($b \to c\bar{c}s(d)$), constrained by inclusive measurements & $0.93 \pm 0.10$ (for $r_{s} = 1$) \\
     $a$ & multiplicity slope of all PYTHIA decays, $\exp(a\,n)$ where $n$ is the number of daughters & free \\
+    $\kappa$, $\beta$ & $D$ momentum in PYTHIA decays, Eq.~\eqref{eq:bbbar-pd} & free \\
     $r_{\mathrm{SL}}$ & semileptonic $D$, $D^{*}$, $D_{1}$, $D_{2}^{*}$ $\ell\nu$ (and their $\tau\nu$ modes) & $1.00 \pm 0.05$ \\
-    $\varepsilon$ &  correction to hadronic $B\to D^+$ yield from the missing $D^{**}$ decays in PYTHIA single-charm generation & $0.2 \pm 0.2$ \\
-    $\theta$ & direct-$D^{\pm}$ share of the $D^{(*)}\bar{D}^{(*)}K^{*}$ family (rate conserving) & $-0.35 \pm 0.35$ \\
-    $r_{s}$ & $D_{s}$ class of the double-charm decays, constrained by inclusive measurements & $1.00 \pm 0.25$ \\
+    $\varepsilon$ & correction to hadronic $B\to D^+$ yield from the missing $D^{**}$ decays in PYTHIA single-charm generation & $0.2 \pm 0.2$ \\
     $r_{\mathrm{broad+gap}}$ & broad $D^{**}\ell\nu$ and the gap modes & lognormal, $\sigma_{\ln} = 0.62$ \\
-    gap nuisances & $D/D^{*}$ and $\eta/\pi\pi$ fractions for broad $D^{**}$ states, non-resonant $D^{(*)}\pi\ell\nu$, gap shape & $\pm 50\%$ splits; non-resonant fraction in $[0,1]$; shape $0 \pm 1$ \\
+    $k_{DD^{*}}$ & $D/D^{*}$ fractions in the gap modes; the direct-$D$ modes are scaled by $1 + 0.5\,k_{DD^{*}}$ at a constant total rate & $0 \pm 1$ \\
+    $s_{\mathrm{gap}}$ & gap shape, from phase space (0) to resonant (1) & $0 \pm 1$ \\
+    \hline
+    $\theta$ & direct-$D^{\pm}$ share of the $D^{(*)}\bar{D}^{(*)}K^{*}$ family (rate conserving) & fixed at $-0.35$ \\
+    $r_{s}$ & $D_{s}$ class of the double-charm decays, constrained by inclusive measurements & fixed at $1$ \\
+    $D_{1}$ decays & $D^{*}\pi$ versus $D\pi\pi$ fractions of the $D_{1}(2420)$ & fixed at the measured value \\
+    gap composition & $\eta/\pi\pi$ fractions, non-resonant $D^{(*)}\pi\ell\nu$ & fixed at the nominal composition \\
     \hline
   \end{tabular}
 \end{table}
 
-\subsection{Tuning and status}
+\subsection{Tuning procedure}
 \label{app:bbbar:status}
 
-The $ B\bar{B}$ background model parameters are determined in a single binned likelihood fit
+The $B\bar{B}$ background model parameters are determined in a single binned likelihood fit
 (iminuit) to data in CC-comb and WC-comb. We do a simultaneous fit for the electron and muon
-channels, in $\mmiss$ and $\pdl$, with the physics parameters shared and
-per-channel normalization nuisance parameters for the fake-$D$, continuum
-and fake-track backgrounds.
+channels, in $|\vec{p}^{\,*}_{D}|$, $|\vec{p}^{\,*}_{\ell}|$ and the cosine of the angle
+$\theta^{*}_{D\ell}$ between them, with the physics parameters shared and
+per-channel parameters for the fake-$D$ and continuum backgrounds.
+The setup is as follows.
+\begin{itemize}
+  \item \textbf{Samples.} Each region and channel enters with the $D$-mass signal
+        region and the $D$-mass sidebands, which gives eight three-dimensional
+        histograms with 1661 bins in total. Run~1 and Run~2 are combined.
+  \item \textbf{Fake $D$.} The yield and a linear slope in $|\vec{p}^{\,*}_{D}|$ of the
+        fake-$D$ background from $B\bar{B}$ events are free in each region and channel.
+        They are mainly determined by the sidebands.
+  \item \textbf{Continuum.} The yield in each region and channel is constrained by
+        the off-resonance data.
+  \item \textbf{Fake tracks.} This small background is fixed to the simulation.
+  \item \textbf{Likelihood.} The parameters minimize $\sum (n-\nu)^{2}/V$, where $n$ is the
+        data yield, $\nu$ the prediction and $V$ its variance, plus the constraint terms.
+        $V$ is taken from the previous iteration until the
+        result is stable, which avoids a bias from the dependence of $V$ on the
+        parameters.
+\end{itemize}
 The MC statistical uncertainty is treated with the Beeston--Barlow-lite
-method.
+method \cite{Barlow:1993dm}, whose deviance is used as the measure of the fit quality.
 The fit is first checked for consistency on its own Asimov data set.
 WC-tight is not used in the tuning; it is only used for validation of the result.
 
-\InProgress{the new tuning is implemented (\texttt{scripts/5\_BBbkg\_tuning.py})
-and its first run on data is being reviewed; the tuned parameters, their
-covariance and the validation in WC-tight will be added here, and the
-resulting prior will replace the fixed generic-$B\bar{B}$ normalizations of
-the fit (Sec.~\ref{sec:fit:modifiers})}
+\subsection{Results in the fitted variables}
+\label{app:bbbar:fitted}
+
+The fitted parameters are given in Tables~\ref{tab:bbbar-fitted}
+and~\ref{tab:bbbar-fitted-other}.
+The deviance decreases from 17287 before to 1789 after the tuning for the 1661 bins
+(Table~\ref{tab:bbbar-deviance}).
+In pseudo-experiments, the muon channel of CC-comb in the $D$-mass signal region has the
+lowest $p$-value, $0.005$.
+Figs.~\ref{fig:CR-CCcomb-fitvars} and~\ref{fig:CR-WCcomb-fitvars} show the fitted
+variables in the $D$-mass signal region, and Figs.~\ref{fig:CR-CCcomb-fitvars-sb}
+and~\ref{fig:CR-WCcomb-fitvars-sb} in the $D$-mass sidebands.
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : BBbkg_weights/bbbar_tuning_<TAG>.json, "terms" (Beeston-
+%                 Barlow-lite deviance, constraint terms not included); toy
+%                 p-value: docs/details/DECISIONS_LOG.md, trim-run; <TAG> as in
+%                 the section-level block
+%   commit      : 2dcb357
+%   sample      : MC16rd + Proc16/Prompt16, Run 1 + Run 2, e and mu
+%   selection   : CC-comb and WC-comb
+%   corrections : PID, generic-MC luminosity 0.25, decay-table corrections c
+\begin{table}[htbp]
+  \centering
+  \caption{Data yields, number of bins and deviance before and after the
+  tuning for the eight samples of the fit.}
+  \label{tab:bbbar-deviance}
+  \small
+  \begin{tabular}{l l c r r r r}
+    \hline
+    $D$ mass & Region & Channel & Data & Bins & Before & After \\
+    \hline
+    signal region & CC-comb & $e$ & $87\,433$ & $224$ & $4350$ & $259$ \\
+    signal region & CC-comb & $\mu$ & $43\,677$ & $192$ & $1988$ & $235$ \\
+    signal region & WC-comb & $e$ & $49\,113$ & $224$ & $5528$ & $265$ \\
+    signal region & WC-comb & $\mu$ & $28\,318$ & $192$ & $3670$ & $168$ \\
+    sidebands & CC-comb & $e$ & $51\,178$ & $223$ & $505$ & $230$ \\
+    sidebands & CC-comb & $\mu$ & $25\,724$ & $191$ & $356$ & $193$ \\
+    sidebands & WC-comb & $e$ & $26\,693$ & $223$ & $479$ & $223$ \\
+    sidebands & WC-comb & $\mu$ & $13\,646$ & $192$ & $412$ & $216$ \\
+    \hline
+    Total & & & & $1661$ & $17287$ & $1789$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : BBbkg_weights/bbbar_tuning_<TAG>_terms.csv, projected on each
+%                 axis, <TAG> as in the section-level block; drawn for the
+%                 note by scripts/plot_bbbar_tuning.py of this repository
+%   commit      : 2dcb357
+%   sample      : MC16rd + Proc16/Prompt16, Run 1 + Run 2, e and mu
+%   selection   : CC-comb, D-mass signal region
+%   corrections : PID, generic-MC luminosity 0.25, decay-table corrections c;
+%                 after tuning also the fitted parameters
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsr_e_pD_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-e-pD-tuning}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsr_mu_pD_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-mu-pD-tuning}
+  \end{subfigure}\\[1mm]
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsr_e_pL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-e-pL-tuning}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsr_mu_pL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-mu-pL-tuning}
+  \end{subfigure}\\[1mm]
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsr_e_cosDL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-e-cosDL-tuning}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsr_mu_cosDL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-mu-cosDL-tuning}
+  \end{subfigure}
+  \caption{Fitted variables before and after the tuning in the $D$-mass signal region of
+  CC-comb: (a), (b)~$D$ momentum, (c), (d)~lepton momentum and (e), (f)~cosine of the
+  angle between them, in the electron (left) and muon (right) channels.
+  The bins have unequal widths.
+  Conventions are as in Fig.~\ref{fig:CR-CCcomb-tuning}.}
+  \label{fig:CR-CCcomb-fitvars}
+\end{figure}
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : BBbkg_weights/bbbar_tuning_<TAG>_terms.csv, projected on each
+%                 axis, <TAG> as in the section-level block; drawn for the
+%                 note by scripts/plot_bbbar_tuning.py of this repository
+%   commit      : 2dcb357
+%   sample      : MC16rd + Proc16/Prompt16, Run 1 + Run 2, e and mu
+%   selection   : WC-comb, D-mass signal region
+%   corrections : PID, generic-MC luminosity 0.25, decay-table corrections c;
+%                 after tuning also the fitted parameters
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsr_e_pD_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-e-pD-tuning}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsr_mu_pD_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-mu-pD-tuning}
+  \end{subfigure}\\[1mm]
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsr_e_pL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-e-pL-tuning}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsr_mu_pL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-mu-pL-tuning}
+  \end{subfigure}\\[1mm]
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsr_e_cosDL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-e-cosDL-tuning}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsr_mu_cosDL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-mu-cosDL-tuning}
+  \end{subfigure}
+  \caption{Fitted variables before and after the tuning in the $D$-mass signal region of
+  WC-comb: (a), (b)~$D$ momentum, (c), (d)~lepton momentum and (e), (f)~cosine of the
+  angle between them, in the electron (left) and muon (right) channels.
+  The bins have unequal widths.
+  Conventions are as in Fig.~\ref{fig:CR-CCcomb-tuning}.}
+  \label{fig:CR-WCcomb-fitvars}
+\end{figure}
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : BBbkg_weights/bbbar_tuning_<TAG>_terms.csv, projected on each
+%                 axis, <TAG> as in the section-level block; drawn for the
+%                 note by scripts/plot_bbbar_tuning.py of this repository
+%   commit      : 2dcb357
+%   sample      : MC16rd + Proc16/Prompt16, Run 1 + Run 2, e and mu
+%   selection   : CC-comb, D-mass sidebands
+%   corrections : PID, generic-MC luminosity 0.25, decay-table corrections c;
+%                 after tuning also the fitted parameters
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsb_e_pD_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-e-pD-tuning-sb}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsb_mu_pD_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-mu-pD-tuning-sb}
+  \end{subfigure}\\[1mm]
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsb_e_pL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-e-pL-tuning-sb}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsb_mu_pL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-mu-pL-tuning-sb}
+  \end{subfigure}\\[1mm]
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsb_e_cosDL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-e-cosDL-tuning-sb}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_CCcomb-DMsb_mu_cosDL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-CCcomb-mu-cosDL-tuning-sb}
+  \end{subfigure}
+  \caption{Fitted variables before and after the tuning in the $D$-mass sidebands of
+  CC-comb: (a), (b)~$D$ momentum, (c), (d)~lepton momentum and (e), (f)~cosine of the
+  angle between them, in the electron (left) and muon (right) channels.
+  The bins have unequal widths.
+  Conventions are as in Fig.~\ref{fig:CR-CCcomb-tuning}.}
+  \label{fig:CR-CCcomb-fitvars-sb}
+\end{figure}
+
+% PROVENANCE
+%   status      : PRELIMINARY_RESULT
+%   produced-by : BBbkg_weights/bbbar_tuning_<TAG>_terms.csv, projected on each
+%                 axis, <TAG> as in the section-level block; drawn for the
+%                 note by scripts/plot_bbbar_tuning.py of this repository
+%   commit      : 2dcb357
+%   sample      : MC16rd + Proc16/Prompt16, Run 1 + Run 2, e and mu
+%   selection   : WC-comb, D-mass sidebands
+%   corrections : PID, generic-MC luminosity 0.25, decay-table corrections c;
+%                 after tuning also the fitted parameters
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsb_e_pD_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-e-pD-tuning-sb}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsb_mu_pD_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-mu-pD-tuning-sb}
+  \end{subfigure}\\[1mm]
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsb_e_pL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-e-pL-tuning-sb}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsb_mu_pL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-mu-pL-tuning-sb}
+  \end{subfigure}\\[1mm]
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsb_e_cosDL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-e-cosDL-tuning-sb}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{CR_WCcomb-DMsb_mu_cosDL_prePostTuning_run12.pdf}
+    \caption{}
+    \label{fig:CR-WCcomb-mu-cosDL-tuning-sb}
+  \end{subfigure}
+  \caption{Fitted variables before and after the tuning in the $D$-mass sidebands of
+  WC-comb: (a), (b)~$D$ momentum, (c), (d)~lepton momentum and (e), (f)~cosine of the
+  angle between them, in the electron (left) and muon (right) channels.
+  The bins have unequal widths.
+  Conventions are as in Fig.~\ref{fig:CR-CCcomb-tuning}.}
+  \label{fig:CR-WCcomb-fitvars-sb}
+\end{figure}
+
+\subsection{Validation in WC-tight}
+\label{app:bbbar:wctight}
+
+The tuned model was frozen before the data in the $D$-mass signal region of WC-tight were examined.
+Only the fake-$D$ yield and slope were determined there, from the $D$-mass sidebands.
+Table~\ref{tab:bbbar-wctight} compares the prediction with the data.
+The yields and the shapes of $\mmiss$ and $\pdl$ agree.
+Data exceed the prediction for electrons with
+$|\vec{p}^{\,*}_{\ell}|$ between $0.2$ and $0.4~\mathrm{GeV}/c$.
+
+% PROVENANCE
+%   status      : VALIDATED_RESULT
+%   produced-by : BBbkg_weights/bbbar_wctight_<TAG>_window_v5.csv
+%                 (scripts/8_BBbkg_wc_tight_check.py), <TAG> as in the
+%                 section-level block; the difference is (data - prediction) /
+%                 sigma_tot, both in units of the predicted comb + hadB yield
+%   commit      : 2dcb357
+%   sample      : MC16rd + Proc16/Prompt16, Run 1 + Run 2, e and mu
+%   selection   : WC-tight, D-mass signal region
+%   corrections : PID, generic-MC luminosity 0.25, tuned model weights
+\begin{table}[htbp]
+  \centering
+  \caption{Predicted and observed yields in WC-tight, and $p$-values of the
+  $\mmiss$ and $\pdl$ shapes. The difference is given in units of its total
+  uncertainty, which is $4.5\%$ ($e$) and $4.4\%$ ($\mu$) of the predicted
+  comb + hadB yield.}
+  \label{tab:bbbar-wctight}
+  \small
+  \begin{tabular}{c c c c c c}
+    \hline
+    Channel & Prediction & Data & Difference & $p$ ($\mmiss$) & $p$ ($\pdl$) \\
+    \hline
+    $e$   & $30\,025$ & $30\,209$ & $+0.36\sigma$ & $0.44$ & $0.62$ \\
+    $\mu$ & $17\,537$ & $17\,616$ & $+0.27\sigma$ & $0.61$ & $0.31$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Known limitations and transfer to the signal region}
+\label{app:bbbar:transfer}
+
+\begin{itemize}
+  \item \textbf{Tension between CC-comb and WC-comb.} When the model is tuned in CC-comb
+        alone, the data in WC-comb exceed the prediction by $16\%$ ($e$) and $14\%$ ($\mu$)
+        of the comb + hadB yield. When it is tuned in WC-comb alone, the data in
+        CC-comb are below the prediction by $14\%$ ($e$) and $21\%$ ($\mu$).
+        These differences are larger than two standard deviations.
+        They are scaled by the composition distance: CC-comb differs from the SR by
+        $5.2\%$ and from WC-comb by $16.4\%$ for the selection of
+        Eq.~\eqref{eq:bbbar-region}. This gives the transfer
+        uncertainty of $4.8\%$ on the comb + hadB yield in the SR.
+  \item \textbf{Two-dimensional distribution.} In the plane of $\mmiss$ and $\pdl$, three
+        of the eight samples have a $p$-value below $0.01$: both CC-comb samples
+        and the WC-comb signal-region sample of the muon channel.
+  \item \textbf{Track multiplicity.} The number of tracks in the ROE, which is not a fit
+        variable, has a $p$-value below $0.01$ in six of the eight samples.
+\end{itemize}
 
 \AnalysisTBD{global $K_{L}$ check: the sensitivity of $R(D)$ to a plausible
 $K_{L}$ mismodeling, which affects every component and is therefore not part
-of this model, is planned but not started}
+of this model, is under study}
